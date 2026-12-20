@@ -13,7 +13,7 @@ site = site.replace('href="assets/codigo-catalogo.txt" download="links-for-me.ht
 const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(root,'assets/logo.svg')).toString('base64')}`;
 site = site.replaceAll('assets/logo.svg', logo);
 const css = ['assets/style.css','assets/study.css','assets/minimal.css'].map(read).join('\n');
-const files = ['assets/links.js','assets/chat-links.js','assets/unblockers.js','assets/themes.js','assets/app.js','assets/export-all.js','assets/language.js','assets/source-code.js'];
+const files = ['assets/links.js','assets/chat-links.js','assets/unblockers.js','assets/themes.js','assets/app.js','assets/export-all.js','assets/language.js','assets/motion-settings.js','assets/source-code.js'];
 const scripts = files.map(file => {
   const override = file === 'assets/links.js' ? process.env.CATALOG_SOURCE : file === 'assets/language.js' ? process.env.LANGUAGE_SOURCE : null;
   let source = override ? fs.readFileSync(override, 'utf8') : read(file);

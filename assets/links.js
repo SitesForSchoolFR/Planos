@@ -5965,3 +5965,294 @@ LINK_GROUPS.push({
   recent: true,
   links: 'https://engine.fage-softwares.workers.dev/'
 });
+
+// Novos endereços enviados para coleções existentes. Protocolos HTTP fornecidos pelo usuário são preservados.
+const RECEIVED_COLLECTION_LINKS = [
+  ['Mais links', 'Xylora', `http://early.podu.dev/
+http://senior.govinstitutionalsense.blog
+http://ryjzygkncj.blueprintdigital.ca/
+http://zyreuevbxt.nondestructivetesting.ca/
+http://y7dyuzr4xo.tanenbaumchat.org/`],
+  ['Jogos', 'NYX', `http://elksports.elkdistrict.help/
+http://hotdoggy-c83c7a8a42b7.enjoywalensee.ch/`],
+  ['Mais links', 'Interstellar', `http://inter.mydreamworld.co.za
+http://inter.hciledcloud.com
+http://inter.donadescuentos.cl`],
+  ['Mais links', 'DogeUB', `http://doge.mydreamworld.co.za
+http://doge.hciledcloud.com
+http://doge.donadescuentos.cl`]
+];
+{
+  const key = value => value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').map(value => value.trim()).filter(Boolean)) {
+    const normalized = key(url);
+    if (!known.has(normalized)) known.set(normalized, group);
+  }
+  for (const [category, name, lines] of RECEIVED_COLLECTION_LINKS) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) {
+      group = { category, name, links: '', recent: true };
+      LINK_GROUPS.push(group);
+    }
+    for (const url of lines.split('\n').map(value => value.trim()).filter(Boolean)) {
+      const normalized = key(url);
+      const existing = known.get(normalized);
+      if (existing) {
+        existing.recent = true;
+        continue;
+      }
+      group.links += `${group.links ? '\n' : ''}${url}`;
+      group.recent = true;
+      known.set(normalized, group);
+    }
+  }
+}
+
+// Mantém a coleção de destaque Xylora sincronizada com os novos endereços da coleção original.
+{
+  const source = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Xylora');
+  const featured = LINK_GROUPS.find(group => group.category === 'Melhores' && group.name === 'Xylora');
+  if (source && featured) {
+    const known = new Set(featured.links.split('\n').map(value => value.trim()).filter(Boolean));
+    for (const url of source.links.split('\n').map(value => value.trim()).filter(Boolean)) {
+      if (!known.has(url)) {
+        featured.links += `${featured.links ? '\n' : ''}${url}`;
+        known.add(url);
+      }
+    }
+  }
+}
+
+// Endereços completos deste lote. Entradas com reticências foram deliberadamente omitidas.
+// Cabeçalhos abreviados são encaminhados para os cartões já existentes, sem criar cartões duplicados.
+const RECEIVED_CURRENT_LINKS = [
+  ['Mais links', 'Truffled', `http://blackmoon.blackstaropal.org
+http://linewize.ferreindustrialtocome.com.ve
+http://truffled.kaszonmuzeum.eu
+http://scienceprep.hayterandsmythejoinery.co.uk
+http://santaxmas.thevoiceexchange.com`],
+  ['Mais links', 'Lunar v2', `http://utcm.z13.web.core.windows.net/
+http://icye.z5.web.core.windows.net/
+http://nqe9.z19.web.core.windows.net/
+http://gw1q.z9.web.core.windows.net/
+http://haq9.z21.web.core.windows.net/`],
+  ['Mais links', 'Rook Mochi', `http://s3.amazonaws.com/usemochi/index.html
+http://usemochi.s3.amazonaws.com/index.html
+http://usemochi.s3-fips.dualstack.us-east-1.amazonaws.com/index.html
+https://usemochi.s3-fips.dualstack.us-east-1.amazonaws.com/index.html
+http://d18hu7q61dlsva.cloudfront.net/`],
+  ['Mais links', 'Lunar v3', `http://maplelearn.s3.amazonaws.com/index.html
+http://maplelearn.s3-external-1.amazonaws.com/index.html
+http://s3.amazonaws.com/maplelearn/index.html
+http://s3.us-east-1.amazonaws.com/maplelearn/index.html
+http://s3-external-1.amazonaws.com/maplelearn/index.html`],
+  ['Mais links', 'TungTung Stella', `http://s3.amazonaws.com/st3lla/index.html
+http://s3.us-east-1.amazonaws.com/st3lla/index.html
+http://st3lla.s3.amazonaws.com/index.html
+http://st3lla.s3.us-east-1.amazonaws.com/index.html
+http://st3lla.s3-fips.us-east-1.amazonaws.com/index.html`],
+  ['Mais links', 'Voya', `http://voya.mydreamworld.co.za
+http://voya.donadescuentos.cl
+http://voya.hciledcloud.com`],
+  ['Filmes e séries', 'Cinera', `http://cinera.mydreamworld.co.za
+http://cinera.hciledcloud.com
+http://cinera.donadescuentos.cl`],
+  ['Mais links', 'Flver', `http://flvr.mydreamworld.co.za
+http://flvr.hciledcloud.com
+http://flvr.donadescuentos.cl`],
+  ['Mais links', 'Interstellar', `http://inter.mydreamworld.co.za
+http://inter.hciledcloud.com
+http://inter.donadescuentos.cl`],
+  ['Mais links', 'Rook', `http://rook.hciledcloud.com
+http://rook.donadescuentos.cl
+http://rook.mydreamworld.co.za`],
+  ['Estudos', 'Aurora', `http://auro.hciledcloud.com
+http://auro.mydreamworld.co.za
+http://auro.donadescuentos.cl`],
+  ['Mais links', 'Utopia', `http://utopia.mydreamworld.co.za
+http://utopia.donadescuentos.cl
+http://utopia.hciledcloud.com`],
+  ['Estudos', 'Solara', `http://solara.hciledcloud.com
+http://solara.donadescuentos.cl
+http://solara.mydreamworld.co.za`],
+  ['Filmes e séries', 'Triple T HD', `http://ttt.hciledcloud.com
+http://ttt.donadescuentos.cl
+http://ttt.mydreamworld.co.za`],
+  ['Mais links', 'Space', `http://space.mydreamworld.co.za
+http://space.hciledcloud.com
+http://space.donadescuentos.cl`],
+  ['Mais links', 'Lunar', `http://lunr.mydreamworld.co.za
+http://lunr.hciledcloud.com
+http://lunr.donadescuentos.cl`],
+  ['Mais links', 'Onyx', `http://onyx.mydreamworld.co.za
+http://onyx.hciledcloud.com
+http://onyx.donadescuentos.cl`],
+  ['Mais links', 'Boba', `http://boba.mydreamworld.co.za
+http://boba.donadescuentos.cl
+http://boba.hciledcloud.com`],
+  ['Estudos', 'StudyHub', `http://shub.hciledcloud.com
+http://shub.donadescuentos.cl
+http://shub.mydreamworld.co.za`],
+  ['Estudos', 'Tung Tung', `http://tt.hciledcloud.com
+http://tt.donadescuentos.cl
+http://tt.mydreamworld.co.za`],
+  ['Mais links', 'Strawberri', `http://strobeeri.mydreamworld.co.za
+http://strobeeri.hciledcloud.com
+http://strobeeri.donadescuentos.cl`],
+  ['Mais links', 'DogeUB', `http://doge.mydreamworld.co.za
+http://doge.hciledcloud.com
+http://doge.donadescuentos.cl`],
+  ['Mais links', 'Sumi', `http://sumi.mydreamworld.co.za
+http://sumi.hciledcloud.com
+http://sumi.donadescuentos.cl`],
+  ['Mais links', 'Qasar', `http://qasar.hciledcloud.com
+http://qasar.donadescuentos.cl
+http://qasar.mydreamworld.co.za`],
+  ['Mais links', 'Kite', `http://kite.mydreamworld.co.za
+http://kite.hciledcloud.com
+http://kite.donadescuentos.cl`],
+  ['Mais links', 'Rook', `http://rookquiz.us-lax-4.linodeobjects.com/index.svg
+http://rookgrade.us-lax-4.linodeobjects.com/index.svg
+http://rookexam.us-lax-4.linodeobjects.com/index.svg
+http://rooknote.us-lax-4.linodeobjects.com/index.svg
+http://rookpage.us-lax-4.linodeobjects.com/index.svg`],
+  ['Mais links', 'Kite', `http://classbay.us-lax-4.linodeobjects.com/index.html
+http://learnpad.us-lax-4.linodeobjects.com/index.html
+http://studynook.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'Interstellar', `http://pineloft.us-lax-4.linodeobjects.com/index.html
+http://ashprep.us-lax-4.linodeobjects.com/index.html
+http://elmloft.us-lax-4.linodeobjects.com/index.html
+http://cedardesk.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'DogeUB', `http://studybase.us-lax-4.linodeobjects.com/index.html
+http://learngate.us-lax-4.linodeobjects.com/index.html
+http://notehub.us-lax-4.linodeobjects.com/index.html
+http://classgrid.us-lax-4.linodeobjects.com/index.html
+http://studywell.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'Tung Tung', `http://thinkbaby4.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby5.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby6.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby7.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby8.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'StudyHub', `http://dj334tuxfntx2.cloudfront.net/
+http://s3.amazonaws.com/lessonloft/index.html
+http://lessonloft.s3.amazonaws.com/index.html
+http://lessonloft.s3.us-east-1.amazonaws.com/index.html`],
+  ['Mais links', 'Strawberri', `http://strawbloom.s3.amazonaws.com/index.html
+http://strawbloom.s3.us-east-1.amazonaws.com/index.html
+http://s3.amazonaws.com/strawbloom/index.html
+http://s3.us-east-1.amazonaws.com/strawbloom/index.html
+http://strawbloom.s3.amazonaws.com/index.svg
+http://s3.amazonaws.com/strawbloom/index.svg`]
+];
+{
+  const key = value => value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+  for (const [category, name, lines] of RECEIVED_CURRENT_LINKS) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) {
+      group = { category, name, links: '' };
+      LINK_GROUPS.push(group);
+    }
+    const known = new Set(group.links.split(/\s+/).map(value => value.trim()).filter(Boolean).map(key));
+    for (const url of lines.split('\n').map(value => value.trim()).filter(Boolean)) {
+      const normalized = key(url);
+      if (!known.has(normalized)) {
+        group.links += `${group.links ? '\n' : ''}${url}`;
+        known.add(normalized);
+      }
+    }
+    group.recent = true;
+  }
+}
+
+// Complete URLs from the latest user batch. Short labels reuse their established collection cards.
+const RECEIVED_NEXT_LINKS = [
+  ['Jogos', 'NYX', `http://cancerresearch.eromaxe.com
+http://researchhealth.eromaxe.com
+http://Researchplanets.eromaxe.com
+http://researchscience.eromaxe.com
+http://mindfulharbor.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam0.html
+http://centuryatlas.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam1.html
+http://graceorchard.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam2.html
+http://nourishnotebook.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam3.html
+http://abbeylantern.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam4.html`],
+  ['Mais links', 'Xylora', `http://apics2.diabeteseducation.online/
+http://early.podu.dev/
+http://boot.fifetli.blog/
+http://x4ax5p2lo6.tuty.ru/
+http://yoarfpkiwi.nextcomm.com.ar/`],
+  ['Mais links', 'Interstellar', `http://is720408.z13.web.core.windows.com
+http://isa14ea3.z13.web.core.windows.com
+http://isdc8696.z13.web.core.windows.com
+http://is16ed1f.z13.web.core.windows.com
+http://isf7105a.z13.web.core.windows.com`],
+  ['Mais links', 'TungTung Stella', `http://educationals.b-cdn.net/`],
+  ['Mais links', 'Rook Mochi', `http://usemochi.b-cdn.net/`],
+  ['Mais links', 'Truffled', `http://truffled.kaszonmuzeum.eu
+http://santaxmas.thevoiceexchange.com`],
+  ['Mais links', 'Glim', `http://s3.amazonaws.com/cedarprep/index.html
+http://cedarprep.s3.amazonaws.com/index.html`],
+  ['Mais links', 'Lunar v3', `http://nqe9.z19.web.core.windows.net/
+http://gw1q.z9.web.core.windows.net/`],
+  ['Mais links', 'Kite', `http://studynook.us-lax-4.linodeobjects.com/index.html
+http://notegrid.us-lax-4.linodeobjects.com/index.html
+http://lessondesk.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'DogeUB', `http://notehub.us-lax-4.linodeobjects.com/index.html
+http://classgrid.us-lax-4.linodeobjects.com/index.html
+http://studywell.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'StudyHub', `http://fklarpers.s3.amazonaws.com/index.html
+http://fklarpers.s3.amazonaws.com/index.svg
+http://s3.amazonaws.com/fklarpers/index.html`]
+];
+{
+  const key = value => value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+  // These three exact links were previously filed under Tung Tung; the new batch explicitly places them in StudyHub.
+  const studyHubUrls = new Set([
+    'http://fklarpers.s3.amazonaws.com/index.html',
+    'http://fklarpers.s3.amazonaws.com/index.svg',
+    'http://s3.amazonaws.com/fklarpers/index.html'
+  ].map(key));
+  const oldTungTung = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'Tung Tung');
+  const studyHub = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'StudyHub');
+  if (oldTungTung && studyHub) {
+    const oldLinks = oldTungTung.links.split('\n').filter(Boolean);
+    const movedLinks = oldLinks.filter(url => studyHubUrls.has(key(url)));
+    oldTungTung.links = oldLinks.filter(url => !studyHubUrls.has(key(url))).join('\n');
+    const known = new Set(studyHub.links.split(/\s+/).map(value => value.trim()).filter(Boolean).map(key));
+    for (const url of movedLinks) {
+      if (!known.has(key(url))) {
+        studyHub.links += `${studyHub.links ? '\n' : ''}${url}`;
+        known.add(key(url));
+      }
+    }
+  }
+
+  for (const [category, name, lines] of RECEIVED_NEXT_LINKS) {
+    const group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) continue;
+    const known = new Set(group.links.split(/\s+/).map(value => value.trim()).filter(Boolean).map(key));
+    for (const url of lines.split('\n').map(value => value.trim()).filter(Boolean)) {
+      const normalized = key(url);
+      if (!known.has(normalized)) {
+        group.links += `${group.links ? '\n' : ''}${url}`;
+        known.add(normalized);
+      }
+    }
+    group.recent = true;
+  }
+}
+
+// Keep the featured Xylora card synchronized with the original collection.
+{
+  const source = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Xylora');
+  const featured = LINK_GROUPS.find(group => group.category === 'Melhores' && group.name === 'Xylora');
+  if (source && featured) {
+    const known = new Set(featured.links.split('\n').map(value => value.trim()).filter(Boolean));
+    for (const url of source.links.split('\n').map(value => value.trim()).filter(Boolean)) {
+      if (!known.has(url)) {
+        featured.links += `${featured.links ? '\n' : ''}${url}`;
+        known.add(url);
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 <html lang="en-US" data-theme="minimal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Links for me</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaW5rcyBmb3IgbWUiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTI2IDM5bDEyLTE0TTIzIDQ1aC0yYTEwIDEwIDAgMDEwLTIwaDZNNDEgMTloMmExMCAxMCAwIDAxMCAyMGgtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4K"><style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@600;700&display=swap');
 :root{font-family:'DM Sans',sans-serif;color:#51414a;background:#fffaf8;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}.shell{max-width:1440px;margin:auto}.top{height:88px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#fffdfc}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#493d46;font-family:Nunito,sans-serif;font-size:20px;font-weight:900;line-height:1}.brand-icon{display:grid;place-items:center;width:39px;height:39px;color:#e58698;background:#fce8eb;border-radius:13px;font-size:25px}.brand small{display:block;font-family:'DM Sans',sans-serif;color:#ac969c;font-size:10px;font-weight:500;letter-spacing:.03em;margin-top:5px}.top-note{font-size:12px;color:#a8939b}.top-note span{font-size:18px;color:#e798a8;margin-left:4px}.hero{margin:0 5%;min-height:408px;background:#fcebee;border-radius:22px;position:relative;display:flex;justify-content:space-between;overflow:hidden;padding:66px 8% 55px}.hero-copy{z-index:1}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:700;color:#c98193;margin:0 0 19px}.eyebrow span{font-size:14px;margin-right:5px}.hero h1,.section-heading h2{font-family:Nunito,sans-serif;letter-spacing:-.04em}.hero h1{font-size:clamp(38px,4.2vw,58px);line-height:1.12;margin:0;color:#51404a;font-weight:900}.hero h1 em{color:#dd8b9f;font-style:normal}.sparkle{font-size:24px;color:#eeb9c4}.intro{font-size:14px;line-height:1.8;color:#8c737c;margin:21px 0 24px}.hero-button{display:inline-flex;gap:28px;align-items:center;padding:13px 18px;background:#dd8da0;color:white;border-radius:9px;text-decoration:none;font-size:12px;font-weight:700;box-shadow:0 6px 15px #e5a4b04d}.hero-button span{font-size:17px}.hero-bottom{position:absolute;bottom:24px;left:8%;font-size:8px;font-weight:700;letter-spacing:.16em;color:#d2a8b1}.hero-bottom span{font-size:14px}.hero-art{position:relative;width:38%;display:grid;place-items:center}.art-window{width:252px;height:226px;background:#fffaf8;border:5px solid white;border-radius:17px;box-shadow:0 17px 30px #d599a32b;transform:rotate(5deg);position:relative}.window-bar{height:34px;border-bottom:1px solid #f5e6e6;color:#e9b2bd;font-size:10px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}.window-bar span:last-child{font-size:17px}.art-content{position:relative;text-align:center}.cloud{font-size:130px;line-height:140px;color:#f6d9df;text-shadow:0 4px #f0c5d0}.face{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;gap:14px;color:#a36d7c;font-size:17px}.art-caption{font-size:10px;color:#cf99a4;letter-spacing:.08em}.art-star,.art-heart,.art-spark{position:absolute;color:#e8a2b3}.star-one{top:10px;left:10%;font-size:35px}.star-two{right:2%;top:35px;font-size:42px}.art-heart{bottom:22px;left:12%;font-size:30px;transform:rotate(-20deg)}.art-spark{right:4%;bottom:30px;font-size:29px}.collection{padding:76px 8% 20px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px}.section-heading .eyebrow{margin-bottom:11px}.section-heading h2{font-size:32px;margin:0;color:#51404a}.section-heading h2 span{color:#e89aab;font-size:24px}.section-heading p:last-child{font-size:13px;color:#aa969c;margin:8px 0 0}.count{font-size:11px;color:#bd8e9a;background:#fdf0f1;border-radius:20px;padding:9px 13px;white-space:nowrap}.toolbar{display:flex;justify-content:space-between;gap:16px;margin:30px 0 0;border-bottom:1px solid #f1e6e4;padding-bottom:17px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{border:0;background:transparent;border-radius:8px;padding:10px 15px;font-size:12px;color:#9b858c;cursor:pointer}.filters button[aria-pressed=true]{background:#f5dfe4;color:#bd6f82;font-weight:700}.search{display:flex;align-items:center;gap:8px;background:white;border:1px solid #f1e5e4;border-radius:9px;padding:0 12px;color:#d29eaa}.search span{font-size:23px}.search input{border:0;outline:0;width:170px;font-size:12px;color:#51414a;background:transparent}.search input::placeholder{color:#c2b2b5}.results{font-size:11px;color:#b7a6aa;margin:20px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid #f2e7e5;border-radius:14px;padding:20px;box-shadow:0 6px 20px #74535908;align-self:start}.card-head{display:flex;gap:13px;align-items:center;margin-bottom:18px}.card-icon{display:grid;place-items:center;width:43px;height:43px;flex:none;border-radius:12px;background:#fbe9ed;color:#df8fa3;font-size:25px}.card:nth-child(3n+2) .card-icon{background:#f4eefb;color:#b39acb}.card:nth-child(3n) .card-icon{background:#fff1e3;color:#dcb488}.tag{text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:700;color:#c7a1ab}.card h3{font:800 16px Nunito,sans-serif;margin:4px 0 0;color:#57444d}.card details{border-top:1px solid #f6eeed;padding-top:14px}.card summary{cursor:pointer;font-size:12px;font-weight:700;color:#cf8194;list-style:none}.card summary::-webkit-details-marker{display:none}.card summary:after{content:'↗';float:right}.card details[open] summary:after{content:'−'}.card ul{list-style:none;margin:12px 0 0;padding:0;max-height:280px;overflow:auto}.card li+li{border-top:1px solid #f8f0ef}.card li a{display:block;padding:9px 0;color:#806d75;text-decoration:none;font-size:11px;overflow-wrap:anywhere;line-height:1.5}.card li a:hover{text-decoration:underline;color:#c16f85}.empty{text-align:center;padding:35px;color:#a78e96}.notice{margin:55px 8% 70px;background:#f8f1f7;border-radius:14px;padding:20px 24px;display:flex;gap:15px;align-items:center}.notice-icon{display:grid;place-items:center;background:#fff;color:#c69cbd;border-radius:12px;width:40px;height:40px;flex:none;font-size:23px}.notice strong{font:800 13px Nunito,sans-serif;color:#806b7c}.notice p{margin:5px 0 0;font-size:11px;line-height:1.6;color:#a18e9d}footer{border-top:1px solid #f1e9e7;padding:25px 8% 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#bca9ad;font-size:10px}footer span{font:900 13px Nunito,sans-serif;color:#a4818a}footer a{color:#bc8996;text-decoration:none;white-space:nowrap}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc7b90;outline-offset:3px}@media(max-width:760px){.top{height:72px;padding:0 6%}.hero{margin:0 4%;padding:42px 7% 48px;min-height:auto}.hero-art{width:34%}.art-window{width:150px;height:150px}.cloud{font-size:80px;line-height:95px}.face{top:45px;font-size:12px;gap:8px}.art-caption{font-size:8px}.art-star,.art-heart,.art-spark{display:none}.hero-bottom{display:none}.collection{padding:55px 6% 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.notice{margin:40px 6%}footer{padding:24px 6%;flex-wrap:wrap}.toolbar{flex-direction:column}.search{height:42px}.search input{width:100%}}@media(max-width:480px){.top-note{display:none}.hero{display:block}.hero-art{display:none}.hero h1{font-size:37px}.section-heading{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.filters button{padding:9px 11px}.count{margin-top:5px}}
-.sound-toggle{border:1px solid #f1dce1;background:#fff8fa;color:#bf7f90;border-radius:20px;font-size:11px;font-weight:700;padding:9px 13px;cursor:pointer}.sound-toggle[aria-pressed=true]{background:#f8e3e9}.hero:before,.hero:after{content:'✧  ·  ♡  ·  ✧';position:absolute;color:#edbdc8;font-size:18px;letter-spacing:18px;opacity:.65}.hero:before{right:5%;top:25px}.hero:after{right:12%;bottom:18px}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #c68c9d18}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+.sound-toggle{border:1px solid #f1dce1;background:#fff8fa;color:#bf7f90;border-radius:20px;font-size:11px;font-weight:700;padding:9px 13px;cursor:pointer}.sound-toggle[aria-pressed=true]{background:#f8e3e9}.hero:before,.hero:after{content:'✧  ·  ♡  ·  ✧';position:absolute;color:#edbdc8;font-size:18px;letter-spacing:18px;opacity:.65}.hero:before{right:5%;top:25px}.hero:after{right:12%;bottom:18px}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #c68c9d18}@media(prefers-reduced-motion:reduce){html:not([data-motion="full"]),html:not([data-motion="full"]) *,html:not([data-motion="full"]) *:before,html:not([data-motion="full"]) *:after{scroll-behavior:auto!important;transition:none!important}}
 /* Uma superfície perolada discreta, com textura local e sem imagens externas. */
 body{background:linear-gradient(135deg,#fff5f7 0%,#f7f2fc 52%,#eff8fc 100%);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -13,7 +13,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;op
 .retro-badge{display:inline-block;border:2px double #c890a5!important;border-radius:4px;background:#fff8fb;padding:6px 8px!important;color:#a86580!important;font:700 9px 'DM Sans',sans-serif!important;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg);white-space:nowrap}
 .search{min-height:42px;padding:0 8px;gap:0}.search-toggle{border:0;background:none;color:#bb7f90;font-size:23px;width:30px;height:38px;padding:0;line-height:1}.search input{width:0;opacity:0;transform:translateX(-8px);transition:width .25s ease,opacity .25s ease,transform .25s ease}.search.is-open{gap:8px}.search.is-open input{width:170px;opacity:1;transform:translateX(0)}.search input[hidden]{display:none}
 @media(max-width:760px){.search{align-self:flex-end}.search.is-open input{width:min(52vw,220px)}}
-@media(prefers-reduced-motion:reduce){.card:hover{animation:none;transform:none}.search input{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="full"]) .card:hover{animation:none;transform:none}html:not([data-motion="full"]) .search input{transition:none}}
+@media (hover:hover) and (prefers-reduced-motion:reduce){html[data-motion="full"] .card:hover{animation:card-wobble .28s ease-out;box-shadow:0 0 0 1px #f2b9ca,0 8px 25px #e9aaba55}}
 [hidden]{display:none!important}
 .study-page{min-height:100vh;background:#f5f8fc;color:#243653;font-family:'DM Sans',sans-serif}
 .study-header{max-width:1200px;margin:auto;padding:25px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf1}
@@ -40,7 +41,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;op
 #links-site[data-art="09"] .hero{--theme-image:url("tomboy-09-new.jpg")}
 #links-site[data-art="10"] .hero{--theme-image:url("tomboy-10-new.jpg")}
 .card-note{margin:8px 0 0;color:#806d75;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
-.roulette{margin:48px 8% 0;padding:24px;border:1px solid #eadde0;border-radius:14px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.roulette h2{margin:0;font:800 23px Nunito,sans-serif}.roulette p{font-size:12px;line-height:1.6;color:#806d75}.roulette .eyebrow{margin-bottom:8px}.roulette-actions{display:flex;flex-wrap:wrap;gap:8px}.roulette-actions button,.roulette-open{border:1px solid #dba2b1;border-radius:8px;padding:10px 14px;background:#f8e9ed;color:#704b59;font-weight:700;font-size:12px;text-decoration:none}.roulette-actions button:disabled{opacity:.55}.roulette-result{grid-column:1/-1;display:flex;align-items:center;gap:14px;border-top:1px solid #eee;padding-top:14px;min-width:0}.roulette-result p{overflow-wrap:anywhere}.roulette-wheel{width:50px;height:50px;border:2px solid #b38897;border-radius:50%;display:grid;place-items:center;color:#9a6377;font-size:24px;flex:none}.roulette-wheel.spinning{animation:roulette-spin 1.4s cubic-bezier(.18,.7,.17,1) forwards}.roulette-disclaimer{grid-column:1/-1;margin:0;font-size:10px!important}.roulette-open[hidden]{display:none}@keyframes roulette-spin{to{transform:rotate(1800deg)}}@media(max-width:620px){.roulette{margin:35px 6% 0;grid-template-columns:1fr}.roulette-result,.roulette-disclaimer{grid-column:auto}}@media(prefers-reduced-motion:reduce){.roulette-wheel.spinning{animation:none}}
+.roulette{margin:48px 8% 0;padding:24px;border:1px solid #eadde0;border-radius:14px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.roulette h2{margin:0;font:800 23px Nunito,sans-serif}.roulette p{font-size:12px;line-height:1.6;color:#806d75}.roulette .eyebrow{margin-bottom:8px}.roulette-actions{display:flex;flex-wrap:wrap;gap:8px}.roulette-actions button,.roulette-open{border:1px solid #dba2b1;border-radius:8px;padding:10px 14px;background:#f8e9ed;color:#704b59;font-weight:700;font-size:12px;text-decoration:none}.roulette-actions button:disabled{opacity:.55}.roulette-result{grid-column:1/-1;display:flex;align-items:center;gap:14px;border-top:1px solid #eee;padding-top:14px;min-width:0}.roulette-result p{overflow-wrap:anywhere}.roulette-wheel{width:50px;height:50px;border:2px solid #b38897;border-radius:50%;display:grid;place-items:center;color:#9a6377;font-size:24px;flex:none}.roulette-wheel.spinning{animation:roulette-spin 1.4s cubic-bezier(.18,.7,.17,1) forwards}.roulette-disclaimer{grid-column:1/-1;margin:0;font-size:10px!important}.roulette-open[hidden]{display:none}@keyframes roulette-spin{to{transform:rotate(1800deg)}}@media(max-width:620px){.roulette{margin:35px 6% 0;grid-template-columns:1fr}.roulette-result,.roulette-disclaimer{grid-column:auto}}@media(prefers-reduced-motion:reduce){html:not([data-motion="full"]) .roulette-wheel.spinning{animation:none}}
 .copy-link,.copy-all{flex:none;border:1px solid #d8a5b2;background:#fff8fa;color:#744958;border-radius:7px;font-size:11px;font-weight:700;padding:7px 9px;cursor:pointer}.copy-link:hover,.copy-all:hover{background:#f8e3e9}.copy-all{margin-top:12px}.copy-status{font-size:12px;color:#744958}.copy-status:empty{display:none}
 .brand-logo{width:39px;height:39px;flex:none}.blank-toggle{border:1px solid #d8a5b2;border-radius:20px;padding:9px 13px;background:#fff8fa;color:#744958;font-size:11px;font-weight:700;cursor:pointer}.blank-status{margin:0 8%;font-size:12px;color:#a44c64}.blank-status:empty{display:none}@media(max-width:600px){.top{height:auto;min-height:72px;gap:10px;padding-top:12px;padding-bottom:12px}.top-actions{flex-wrap:wrap;justify-content:flex-end}.brand{flex:none}}
 
@@ -80,10 +81,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;op
 .study-panel{margin:30px auto 80px;max-width:1100px;border-color:#e9eee9;box-shadow:0 12px 35px #627b680a}.study-panel h2{color:#405d52}.study-panel-head select{color:#4f705c;background:#f9fcf9;border-color:#e2eee5}.quiz-instruction{font-size:11px;color:#9aa89e;margin:14px 0 0}.quiz-controls>div{display:flex;flex-wrap:wrap;gap:10px}.quiz-controls button{color:#6e987b}.question{background:#fbfdfb;border-color:#e8f0e9}.question-number{color:#8bab95}.question h3{color:#40584c}.answer-options button{border-color:#e1ede4;color:#607c69}.answer-options button:hover{border-color:#9dbfa7;background:#f5faf6}.explanation-toggle{border:0;background:none;padding:0;margin-top:13px;font-size:11px;font-weight:700;color:#719d7e;text-decoration:underline}.explanation-text{font-size:12px;line-height:1.6;color:#738c7a;background:#eef7ef;padding:12px;border-radius:8px}
 @media(max-width:900px){.study-header{flex-wrap:wrap}.study-nav{order:3;width:100%;justify-content:center;gap:16px}.study-header-cta{margin-left:auto}.study-welcome{grid-template-columns:1fr 40%}.study-benefits>div{padding:0 10px}.study-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-card{grid-column:span 2}}
 @media(max-width:620px){.study-header{padding:16px 5%;gap:12px}.study-header-cta{font-size:10px;padding:10px}.study-header-cta span{margin-left:5px}.study-nav{justify-content:flex-start;gap:18px}.study-main{padding:0 5%}.study-welcome{display:flex;flex-direction:column}.study-welcome-copy{padding:30px 7% 25px}.study-welcome h1{font-size:38px}.study-welcome-art{height:170px;order:2}.study-welcome-art:before{background:linear-gradient(180deg,#edf5ec,transparent 25%)}.study-benefits{grid-template-columns:repeat(2,1fr);gap:18px}.study-benefits>div:nth-child(2){border:0}.study-section-title{margin-top:48px;align-items:start}.study-section-title h2{font-size:23px}.study-section-title>button{white-space:normal;text-align:right}.subject-cards{grid-template-columns:1fr}.subject-card{min-height:180px}.study-tools{grid-template-columns:1fr}.progress-card{grid-column:auto}.study-community{padding:25px;flex-direction:column;align-items:flex-start}.study-site-footer{flex-direction:column}.study-panel{margin-top:25px}}
-@media(prefers-reduced-motion:reduce){.subject-card{transition:none}.subject-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="full"]) .subject-card{transition:none}html:not([data-motion="full"]) .subject-card:hover{transform:none}}
 .study-calculator{margin:45px 0 20px;padding:26px;border:1px solid #e9eee9;background:#fff;border-radius:14px}.calculator-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.calculator-heading h2{margin:5px 0;font-size:23px;color:#405d52}.calculator-heading p:not(.study-kicker){font-size:12px;color:#718b7f}.calculator-mode{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}.calculator-mode input{accent-color:#608b70;width:18px;height:18px}.calculator-body{max-width:400px;margin-top:18px}.calculator-body input[readonly]{width:100%;height:54px;border:1px solid #dfe9e2;border-radius:8px;background:#f7faf7;color:#273d31;text-align:right;font:600 22px ui-monospace,monospace;padding:10px 12px}.calculator-status{min-height:16px;margin:5px 0;font-size:11px;color:#a13a42}.calculator-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}.calculator-buttons[hidden]{display:none}.calculator-buttons button{min-height:42px;border:1px solid #dce7de;border-radius:7px;background:#f8faf8;color:#354a3c;font-size:15px;cursor:pointer}.calculator-buttons button:hover{background:#ebf3ec}.calculator-buttons .calculator-zero{grid-column:span 2}.calculator-buttons .calculator-equals{background:#4c775b;color:white}.calculator-hint{font-size:10px;color:#718b7f;align-self:center}.calculator-buttons button:focus-visible{outline:3px solid #47745c;outline-offset:2px}
 
-/* Browser-side utilities: link list cleanup and a safe, script-free page snapshot. */
+/* Browser-side utilities: link cleanup, page-source downloads, safe snapshots, and iframe wrappers. */
 .tools-panel>.tools-intro{margin-bottom:22px}
 .study-utility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .study-utility-card{min-width:0;border:1px solid #e5ece6;border-radius:12px;background:#fbfdfb;padding:20px}
@@ -143,7 +144,7 @@ html[data-theme="minimal"] #links-site .hero:after,
 html[data-theme="minimal"] .study-welcome { grid-template-columns:1fr; }
 html[data-theme="minimal"] .study-welcome-copy { padding-right:8%; }
 html[data-theme="minimal"] :is(.hero,.study-welcome,.card,.study-panel,.subject-card,.tool-card,.study-benefits,.study-community) { border-radius:4px; }
-html[data-theme="minimal"] :is(.card,.subject-card):hover { transform:none; animation:none; }
+html[data-theme="minimal"]:not([data-motion="full"]) :is(.card,.subject-card):hover { transform:none; animation:none; }
 html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #888; outline-offset:3px; }
 
 /* Movimentos discretos, sem alterar o layout, com respeito a movimento reduzido. */
@@ -154,8 +155,8 @@ html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-vis
 }
 
 /* O seletor de idioma permanece fora das superfícies da página. */
-.language-control { position:fixed; z-index:1000; right:16px; bottom:16px; font:14px system-ui,sans-serif; }
-.language-control > button { border:1px solid #aaa; border-radius:30px; background:#303030; color:#f0f0f0; padding:10px 15px; box-shadow:0 5px 20px #0002; cursor:pointer; }
+.language-control { position:fixed; z-index:1000; right:16px; bottom:16px; display:flex; align-items:flex-end; gap:8px; font:14px system-ui,sans-serif; }
+.language-control > #language-toggle { border:1px solid #aaa; border-radius:30px; background:#303030; color:#f0f0f0; padding:10px 15px; box-shadow:0 5px 20px #0002; cursor:pointer; }
 .language-menu { position:absolute; bottom:52px; right:0; width:min(340px,calc(100vw - 32px)); padding:18px; background:#292929; color:#f0f0f0; border:1px solid #555; border-radius:18px; box-shadow:0 15px 45px #0003; }
 .language-menu[hidden] { display:none; }
 .language-menu p { margin:0 0 14px; font-weight:600; }
@@ -167,10 +168,86 @@ html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-vis
 .language-flags button[aria-pressed=true] { outline:2px solid #ededed; }
 .language-flags small { display:block; font-size:11px; margin-top:5px; }
 @keyframes flag-arrive { from { opacity:0; transform:translateZ(-240px) scale(.35); } to { opacity:1; transform:translateZ(0) scale(1); } }
-@media (prefers-reduced-motion:reduce) { .language-flags button { animation:none; } }
+@media (prefers-reduced-motion:reduce) { html:not([data-motion="full"]) .language-flags button { animation:none; } }
 .language-menu .language-note { font-size:11px; line-height:1.4; font-weight:400; color:#ccc; }
 
-</style></head><body><div class="language-control"><button type="button" id="language-toggle" aria-expanded="true" aria-controls="language-menu">🌐 <span>Language</span></button><div id="language-menu" class="language-menu" role="group" aria-label="Language"><p>Choose your language</p><p class="language-note">Portuguese quiz examples remain in Portuguese.</p><div class="language-flags"><button type="button" data-lang="pt-BR" aria-label="Brasil — Português" aria-pressed="false">🇧🇷 <small>Português</small></button><button type="button" data-lang="en-US" aria-label="United States — English" aria-pressed="true">🇺🇸 <small>English</small></button><button type="button" data-lang="es-ES" aria-label="España — Español" aria-pressed="false">🇪🇸 <small>Español</small></button></div></div></div><div class="shell" id="links-site" data-theme="minimal"><header class="top"><a class="brand" href="./"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaW5rcyBmb3IgbWUiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTI2IDM5bDEyLTE0TTIzIDQ1aC0yYTEwIDEwIDAgMDEwLTIwaDZNNDEgMTloMmExMCAxMCAwIDAxMCAyMGgtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4K" alt=""><span>links for me<small>a little corner of the internet</small></span></a><div class="top-actions"><button class="blank-toggle" id="open-blank" type="button">Open in about:blank</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♪ Sound: off</button></div></header>
+/* Ícones redondos e controles em formato de cápsula, preservando o tema preto. */
+html[data-theme="minimal"] #study :is(.study-brand-logo,.subject-icon,.tool-heading>span,.companion-avatar),
+html[data-theme="minimal"] #links-site :is(.brand-logo,.card-icon,.notice-icon,.roulette-wheel) {
+  border:1px solid #494949 !important;
+  border-radius:50% !important;
+  background:#151515 !important;
+}
+html[data-theme="minimal"] :is(
+  #study .study-header-cta,
+  #study .study-primary,
+  #study .study-secondary,
+  #study .calculator-buttons button,
+  #study .utility-actions button,
+  #study .utility-input-row button,
+  #links-site .filters button[aria-pressed="true"],
+  #links-site .blank-toggle,
+  #links-site .sound-toggle,
+  #links-site .roulette-actions button,
+  #links-site .roulette-open
+) { border-radius:999px !important; }
+
+/* Configuração acessível de movimento, independente do padrão do sistema. */
+html[data-motion="reduced"],
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation:none !important;
+  transition:none !important;
+  scroll-behavior:auto !important;
+}
+
+.language-control > .settings-toggle {
+  border:1px solid #555 !important;
+  border-radius:30px !important;
+  background:#303030 !important;
+  color:#f0f0f0 !important;
+  padding:10px 13px;
+  box-shadow:0 5px 20px #0002;
+  cursor:pointer;
+}
+.site-settings {
+  width:min(440px,calc(100vw - 32px));
+  max-width:none;
+  margin:auto;
+  padding:0;
+  border:1px solid #4a4a4a;
+  border-radius:18px;
+  background:#111;
+  color:#f0f0f0;
+}
+.site-settings::backdrop { background:rgba(0,0,0,.68); backdrop-filter:blur(3px); }
+.site-settings form { padding:22px; }
+.site-settings-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+.site-settings-heading h2 { margin:0; font:800 21px Nunito,sans-serif; }
+.site-settings-heading p { margin:7px 0 0; color:#bbb; font-size:12px; line-height:1.5; }
+.site-settings-close { width:36px; height:36px; flex:none; border:1px solid #555; border-radius:50%; background:#222; color:#f0f0f0; font-size:20px; cursor:pointer; }
+.site-setting { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; margin-top:20px; padding:14px; border:1px solid #404040; border-radius:16px; background:#171717; }
+.site-setting strong,.site-setting small { display:block; }
+.site-setting strong { font-size:13px; }
+.site-setting small { margin-top:5px; color:#b0b0b0; font-size:11px; line-height:1.5; }
+.site-setting select { max-width:180px; border:1px solid #555; border-radius:999px; background:#222; color:#f0f0f0; padding:9px 12px; font:12px system-ui,sans-serif; }
+.site-settings-status { min-height:1em; margin:12px 2px 0; color:#bbb; font-size:11px; }
+@media(max-width:420px) {
+  .language-control { right:10px; bottom:10px; gap:6px; }
+  .language-control > #language-toggle,.language-control > .settings-toggle { padding:9px 10px; font-size:12px; }
+  .site-settings form { padding:18px; }
+  .site-setting { grid-template-columns:1fr; }
+  .site-setting select { max-width:none; width:100%; }
+}
+@media (hover:hover) and (prefers-reduced-motion:reduce) {
+  html[data-motion="full"] :is(button,.hero-button,.roulette-open) { transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease; }
+  html[data-motion="full"] :is(button,.hero-button,.roulette-open):not(:disabled):hover { transform:translateY(-2px); box-shadow:0 4px 12px #fff2; }
+  html[data-motion="full"] :is(button,.hero-button,.roulette-open):not(:disabled):active { transform:translateY(0) scale(.98); }
+}
+html[data-motion="reduced"] *:is(:hover,:active) { transform:none !important; }
+
+</style></head><body><div class="language-control"><button type="button" id="site-settings-toggle" class="settings-toggle" aria-expanded="false" aria-controls="site-settings" aria-label="Settings">⚙ <span>Settings</span></button><button type="button" id="language-toggle" aria-expanded="true" aria-controls="language-menu">🌐 <span>Language</span></button><dialog id="site-settings" class="site-settings" aria-labelledby="site-settings-title"><form method="dialog"><div class="site-settings-heading"><div><h2 id="site-settings-title">Settings</h2><p>Adjust how this site behaves.</p></div><button type="submit" class="site-settings-close" value="close" aria-label="Close settings">×</button></div><label class="site-setting" for="motion-setting"><span><strong>Animations</strong><small>Choose the system preference, turn animations on, or turn them off.</small></span><select id="motion-setting" aria-describedby="site-settings-status"><option value="system">System preference</option><option value="on">On</option><option value="off">Off</option></select></label><p id="site-settings-status" class="site-settings-status" role="status" aria-live="polite"></p></form></dialog><div id="language-menu" class="language-menu" role="group" aria-label="Language"><p>Choose your language</p><p class="language-note">Portuguese quiz examples remain in Portuguese.</p><div class="language-flags"><button type="button" data-lang="pt-BR" aria-label="Brasil — Português" aria-pressed="false">🇧🇷 <small>Português</small></button><button type="button" data-lang="en-US" aria-label="United States — English" aria-pressed="true">🇺🇸 <small>English</small></button><button type="button" data-lang="es-ES" aria-label="España — Español" aria-pressed="false">🇪🇸 <small>Español</small></button></div></div></div><div class="shell" id="links-site" data-theme="minimal"><header class="top"><a class="brand" href="./"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaW5rcyBmb3IgbWUiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTI2IDM5bDEyLTE0TTIzIDQ1aC0yYTEwIDEwIDAgMDEwLTIwaDZNNDEgMTloMmExMCAxMCAwIDAxMCAyMGgtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4K" alt=""><span>links for me<small>a little corner of the internet</small></span></a><div class="top-actions"><button class="blank-toggle" id="open-blank" type="button">Open in about:blank</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♪ Sound: off</button></div></header>
 <main><p id="blank-status" class="blank-status" role="status"></p><section class="hero"><div class="hero-copy"><p class="eyebrow"><span>✦</span> YOUR ONLINE COLLECTION</p><h1>A world of links,<br><em>one place.</em> <span class="sparkle">✳</span></h1><p class="intro">Play, study, and discover new things.<br>Choose your next destination and have fun!</p><a class="hero-button" href="./" data-scroll="colecao">Explore the collection <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><span class="art-star star-one">✳</span><span class="art-star star-two">✧</span><div class="art-window"><div class="window-bar"><span>● ● ●</span><span>♡</span></div><div class="art-content"><div class="cloud">☁</div><div class="face"><span>•</span><span>ᴗ</span><span>•</span></div><div class="art-caption">happy browsing!</div></div></div><span class="art-heart">♥</span><span class="art-spark">✦</span></div><div class="hero-bottom">ONE CLICK AT A TIME <span>♡</span></div></section>
 <section class="roulette" aria-labelledby="roulette-title"><div><p class="eyebrow">LET LUCK CHOOSE</p><h2 id="roulette-title">Link roulette</h2><p>Choose a category and discover a link from a random collection.</p></div><div class="roulette-actions"><button type="button" id="random-game">Random game</button><button type="button" id="random-unblocker">Random unblocker</button></div><div class="roulette-result"><div class="roulette-wheel" id="roulette-wheel" aria-hidden="true">✦</div><div><p id="roulette-status" role="status" aria-live="polite">Choose a roulette to start.</p><a id="roulette-open" class="roulette-open" target="_blank" rel="noopener noreferrer" hidden="">Open link ↗</a></div></div><p class="roulette-disclaimer">Third-party links may be unavailable. The unblocker classification is an unverified selection.</p></section>
 <section class="collection" id="colecao"><div class="section-heading"><div><p class="eyebrow"><span>✦</span> FIND YOUR FAVORITE</p><h2>Explore the collection <span>✿</span></h2><p>There is a little bit of everything here.</p></div><div class="count" id="total">♡ preparing the collection</div></div><div class="toolbar"><div class="filters" role="group" aria-label="Filter by category" id="filters"></div><div class="search" id="search-box"><button class="search-toggle" id="search-toggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="search">⌕</button><input id="search" type="search" placeholder="Search for a link..." aria-label="Search for a link" hidden=""><div class="search-actions" id="search-actions" hidden=""><button id="search-copy" type="button" aria-label="Copy search results" title="Copy search results" disabled="">Copy</button><button id="search-download" type="button" aria-label="Download search results" title="Download search results" disabled="">Download</button></div></div></div><p id="search-export-status" class="search-export-status" role="status" aria-live="polite"></p><p id="favorite-status" class="favorite-status" role="status"></p><p class="results" id="results" aria-live="polite"></p><div class="grid" id="grid"></div><p class="empty" id="empty" hidden="">No links found. Try another search ♡</p></section>
@@ -6144,6 +6221,297 @@ LINK_GROUPS.push({
   links: 'https://engine.fage-softwares.workers.dev/'
 });
 
+// Novos endereços enviados para coleções existentes. Protocolos HTTP fornecidos pelo usuário são preservados.
+const RECEIVED_COLLECTION_LINKS = [
+  ['Mais links', 'Xylora', `http://early.podu.dev/
+http://senior.govinstitutionalsense.blog
+http://ryjzygkncj.blueprintdigital.ca/
+http://zyreuevbxt.nondestructivetesting.ca/
+http://y7dyuzr4xo.tanenbaumchat.org/`],
+  ['Jogos', 'NYX', `http://elksports.elkdistrict.help/
+http://hotdoggy-c83c7a8a42b7.enjoywalensee.ch/`],
+  ['Mais links', 'Interstellar', `http://inter.mydreamworld.co.za
+http://inter.hciledcloud.com
+http://inter.donadescuentos.cl`],
+  ['Mais links', 'DogeUB', `http://doge.mydreamworld.co.za
+http://doge.hciledcloud.com
+http://doge.donadescuentos.cl`]
+];
+{
+  const key = value => value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').map(value => value.trim()).filter(Boolean)) {
+    const normalized = key(url);
+    if (!known.has(normalized)) known.set(normalized, group);
+  }
+  for (const [category, name, lines] of RECEIVED_COLLECTION_LINKS) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) {
+      group = { category, name, links: '', recent: true };
+      LINK_GROUPS.push(group);
+    }
+    for (const url of lines.split('\n').map(value => value.trim()).filter(Boolean)) {
+      const normalized = key(url);
+      const existing = known.get(normalized);
+      if (existing) {
+        existing.recent = true;
+        continue;
+      }
+      group.links += `${group.links ? '\n' : ''}${url}`;
+      group.recent = true;
+      known.set(normalized, group);
+    }
+  }
+}
+
+// Mantém a coleção de destaque Xylora sincronizada com os novos endereços da coleção original.
+{
+  const source = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Xylora');
+  const featured = LINK_GROUPS.find(group => group.category === 'Melhores' && group.name === 'Xylora');
+  if (source && featured) {
+    const known = new Set(featured.links.split('\n').map(value => value.trim()).filter(Boolean));
+    for (const url of source.links.split('\n').map(value => value.trim()).filter(Boolean)) {
+      if (!known.has(url)) {
+        featured.links += `${featured.links ? '\n' : ''}${url}`;
+        known.add(url);
+      }
+    }
+  }
+}
+
+// Endereços completos deste lote. Entradas com reticências foram deliberadamente omitidas.
+// Cabeçalhos abreviados são encaminhados para os cartões já existentes, sem criar cartões duplicados.
+const RECEIVED_CURRENT_LINKS = [
+  ['Mais links', 'Truffled', `http://blackmoon.blackstaropal.org
+http://linewize.ferreindustrialtocome.com.ve
+http://truffled.kaszonmuzeum.eu
+http://scienceprep.hayterandsmythejoinery.co.uk
+http://santaxmas.thevoiceexchange.com`],
+  ['Mais links', 'Lunar v2', `http://utcm.z13.web.core.windows.net/
+http://icye.z5.web.core.windows.net/
+http://nqe9.z19.web.core.windows.net/
+http://gw1q.z9.web.core.windows.net/
+http://haq9.z21.web.core.windows.net/`],
+  ['Mais links', 'Rook Mochi', `http://s3.amazonaws.com/usemochi/index.html
+http://usemochi.s3.amazonaws.com/index.html
+http://usemochi.s3-fips.dualstack.us-east-1.amazonaws.com/index.html
+https://usemochi.s3-fips.dualstack.us-east-1.amazonaws.com/index.html
+http://d18hu7q61dlsva.cloudfront.net/`],
+  ['Mais links', 'Lunar v3', `http://maplelearn.s3.amazonaws.com/index.html
+http://maplelearn.s3-external-1.amazonaws.com/index.html
+http://s3.amazonaws.com/maplelearn/index.html
+http://s3.us-east-1.amazonaws.com/maplelearn/index.html
+http://s3-external-1.amazonaws.com/maplelearn/index.html`],
+  ['Mais links', 'TungTung Stella', `http://s3.amazonaws.com/st3lla/index.html
+http://s3.us-east-1.amazonaws.com/st3lla/index.html
+http://st3lla.s3.amazonaws.com/index.html
+http://st3lla.s3.us-east-1.amazonaws.com/index.html
+http://st3lla.s3-fips.us-east-1.amazonaws.com/index.html`],
+  ['Mais links', 'Voya', `http://voya.mydreamworld.co.za
+http://voya.donadescuentos.cl
+http://voya.hciledcloud.com`],
+  ['Filmes e séries', 'Cinera', `http://cinera.mydreamworld.co.za
+http://cinera.hciledcloud.com
+http://cinera.donadescuentos.cl`],
+  ['Mais links', 'Flver', `http://flvr.mydreamworld.co.za
+http://flvr.hciledcloud.com
+http://flvr.donadescuentos.cl`],
+  ['Mais links', 'Interstellar', `http://inter.mydreamworld.co.za
+http://inter.hciledcloud.com
+http://inter.donadescuentos.cl`],
+  ['Mais links', 'Rook', `http://rook.hciledcloud.com
+http://rook.donadescuentos.cl
+http://rook.mydreamworld.co.za`],
+  ['Estudos', 'Aurora', `http://auro.hciledcloud.com
+http://auro.mydreamworld.co.za
+http://auro.donadescuentos.cl`],
+  ['Mais links', 'Utopia', `http://utopia.mydreamworld.co.za
+http://utopia.donadescuentos.cl
+http://utopia.hciledcloud.com`],
+  ['Estudos', 'Solara', `http://solara.hciledcloud.com
+http://solara.donadescuentos.cl
+http://solara.mydreamworld.co.za`],
+  ['Filmes e séries', 'Triple T HD', `http://ttt.hciledcloud.com
+http://ttt.donadescuentos.cl
+http://ttt.mydreamworld.co.za`],
+  ['Mais links', 'Space', `http://space.mydreamworld.co.za
+http://space.hciledcloud.com
+http://space.donadescuentos.cl`],
+  ['Mais links', 'Lunar', `http://lunr.mydreamworld.co.za
+http://lunr.hciledcloud.com
+http://lunr.donadescuentos.cl`],
+  ['Mais links', 'Onyx', `http://onyx.mydreamworld.co.za
+http://onyx.hciledcloud.com
+http://onyx.donadescuentos.cl`],
+  ['Mais links', 'Boba', `http://boba.mydreamworld.co.za
+http://boba.donadescuentos.cl
+http://boba.hciledcloud.com`],
+  ['Estudos', 'StudyHub', `http://shub.hciledcloud.com
+http://shub.donadescuentos.cl
+http://shub.mydreamworld.co.za`],
+  ['Estudos', 'Tung Tung', `http://tt.hciledcloud.com
+http://tt.donadescuentos.cl
+http://tt.mydreamworld.co.za`],
+  ['Mais links', 'Strawberri', `http://strobeeri.mydreamworld.co.za
+http://strobeeri.hciledcloud.com
+http://strobeeri.donadescuentos.cl`],
+  ['Mais links', 'DogeUB', `http://doge.mydreamworld.co.za
+http://doge.hciledcloud.com
+http://doge.donadescuentos.cl`],
+  ['Mais links', 'Sumi', `http://sumi.mydreamworld.co.za
+http://sumi.hciledcloud.com
+http://sumi.donadescuentos.cl`],
+  ['Mais links', 'Qasar', `http://qasar.hciledcloud.com
+http://qasar.donadescuentos.cl
+http://qasar.mydreamworld.co.za`],
+  ['Mais links', 'Kite', `http://kite.mydreamworld.co.za
+http://kite.hciledcloud.com
+http://kite.donadescuentos.cl`],
+  ['Mais links', 'Rook', `http://rookquiz.us-lax-4.linodeobjects.com/index.svg
+http://rookgrade.us-lax-4.linodeobjects.com/index.svg
+http://rookexam.us-lax-4.linodeobjects.com/index.svg
+http://rooknote.us-lax-4.linodeobjects.com/index.svg
+http://rookpage.us-lax-4.linodeobjects.com/index.svg`],
+  ['Mais links', 'Kite', `http://classbay.us-lax-4.linodeobjects.com/index.html
+http://learnpad.us-lax-4.linodeobjects.com/index.html
+http://studynook.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'Interstellar', `http://pineloft.us-lax-4.linodeobjects.com/index.html
+http://ashprep.us-lax-4.linodeobjects.com/index.html
+http://elmloft.us-lax-4.linodeobjects.com/index.html
+http://cedardesk.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'DogeUB', `http://studybase.us-lax-4.linodeobjects.com/index.html
+http://learngate.us-lax-4.linodeobjects.com/index.html
+http://notehub.us-lax-4.linodeobjects.com/index.html
+http://classgrid.us-lax-4.linodeobjects.com/index.html
+http://studywell.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'Tung Tung', `http://thinkbaby4.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby5.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby6.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby7.us-lax-4.linodeobjects.com/index.html
+http://thinkbaby8.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'StudyHub', `http://dj334tuxfntx2.cloudfront.net/
+http://s3.amazonaws.com/lessonloft/index.html
+http://lessonloft.s3.amazonaws.com/index.html
+http://lessonloft.s3.us-east-1.amazonaws.com/index.html`],
+  ['Mais links', 'Strawberri', `http://strawbloom.s3.amazonaws.com/index.html
+http://strawbloom.s3.us-east-1.amazonaws.com/index.html
+http://s3.amazonaws.com/strawbloom/index.html
+http://s3.us-east-1.amazonaws.com/strawbloom/index.html
+http://strawbloom.s3.amazonaws.com/index.svg
+http://s3.amazonaws.com/strawbloom/index.svg`]
+];
+{
+  const key = value => value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+  for (const [category, name, lines] of RECEIVED_CURRENT_LINKS) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) {
+      group = { category, name, links: '' };
+      LINK_GROUPS.push(group);
+    }
+    const known = new Set(group.links.split(/\s+/).map(value => value.trim()).filter(Boolean).map(key));
+    for (const url of lines.split('\n').map(value => value.trim()).filter(Boolean)) {
+      const normalized = key(url);
+      if (!known.has(normalized)) {
+        group.links += `${group.links ? '\n' : ''}${url}`;
+        known.add(normalized);
+      }
+    }
+    group.recent = true;
+  }
+}
+
+// Complete URLs from the latest user batch. Short labels reuse their established collection cards.
+const RECEIVED_NEXT_LINKS = [
+  ['Jogos', 'NYX', `http://cancerresearch.eromaxe.com
+http://researchhealth.eromaxe.com
+http://Researchplanets.eromaxe.com
+http://researchscience.eromaxe.com
+http://mindfulharbor.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam0.html
+http://centuryatlas.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam1.html
+http://graceorchard.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam2.html
+http://nourishnotebook.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam3.html
+http://abbeylantern.s3.us-west-2.amazonaws.com/studies/bzkinr0ungam4.html`],
+  ['Mais links', 'Xylora', `http://apics2.diabeteseducation.online/
+http://early.podu.dev/
+http://boot.fifetli.blog/
+http://x4ax5p2lo6.tuty.ru/
+http://yoarfpkiwi.nextcomm.com.ar/`],
+  ['Mais links', 'Interstellar', `http://is720408.z13.web.core.windows.com
+http://isa14ea3.z13.web.core.windows.com
+http://isdc8696.z13.web.core.windows.com
+http://is16ed1f.z13.web.core.windows.com
+http://isf7105a.z13.web.core.windows.com`],
+  ['Mais links', 'TungTung Stella', `http://educationals.b-cdn.net/`],
+  ['Mais links', 'Rook Mochi', `http://usemochi.b-cdn.net/`],
+  ['Mais links', 'Truffled', `http://truffled.kaszonmuzeum.eu
+http://santaxmas.thevoiceexchange.com`],
+  ['Mais links', 'Glim', `http://s3.amazonaws.com/cedarprep/index.html
+http://cedarprep.s3.amazonaws.com/index.html`],
+  ['Mais links', 'Lunar v3', `http://nqe9.z19.web.core.windows.net/
+http://gw1q.z9.web.core.windows.net/`],
+  ['Mais links', 'Kite', `http://studynook.us-lax-4.linodeobjects.com/index.html
+http://notegrid.us-lax-4.linodeobjects.com/index.html
+http://lessondesk.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'DogeUB', `http://notehub.us-lax-4.linodeobjects.com/index.html
+http://classgrid.us-lax-4.linodeobjects.com/index.html
+http://studywell.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'StudyHub', `http://fklarpers.s3.amazonaws.com/index.html
+http://fklarpers.s3.amazonaws.com/index.svg
+http://s3.amazonaws.com/fklarpers/index.html`]
+];
+{
+  const key = value => value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+  // These three exact links were previously filed under Tung Tung; the new batch explicitly places them in StudyHub.
+  const studyHubUrls = new Set([
+    'http://fklarpers.s3.amazonaws.com/index.html',
+    'http://fklarpers.s3.amazonaws.com/index.svg',
+    'http://s3.amazonaws.com/fklarpers/index.html'
+  ].map(key));
+  const oldTungTung = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'Tung Tung');
+  const studyHub = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'StudyHub');
+  if (oldTungTung && studyHub) {
+    const oldLinks = oldTungTung.links.split('\n').filter(Boolean);
+    const movedLinks = oldLinks.filter(url => studyHubUrls.has(key(url)));
+    oldTungTung.links = oldLinks.filter(url => !studyHubUrls.has(key(url))).join('\n');
+    const known = new Set(studyHub.links.split(/\s+/).map(value => value.trim()).filter(Boolean).map(key));
+    for (const url of movedLinks) {
+      if (!known.has(key(url))) {
+        studyHub.links += `${studyHub.links ? '\n' : ''}${url}`;
+        known.add(key(url));
+      }
+    }
+  }
+
+  for (const [category, name, lines] of RECEIVED_NEXT_LINKS) {
+    const group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) continue;
+    const known = new Set(group.links.split(/\s+/).map(value => value.trim()).filter(Boolean).map(key));
+    for (const url of lines.split('\n').map(value => value.trim()).filter(Boolean)) {
+      const normalized = key(url);
+      if (!known.has(normalized)) {
+        group.links += `${group.links ? '\n' : ''}${url}`;
+        known.add(normalized);
+      }
+    }
+    group.recent = true;
+  }
+}
+
+// Keep the featured Xylora card synchronized with the original collection.
+{
+  const source = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Xylora');
+  const featured = LINK_GROUPS.find(group => group.category === 'Melhores' && group.name === 'Xylora');
+  if (source && featured) {
+    const known = new Set(featured.links.split('\n').map(value => value.trim()).filter(Boolean));
+    for (const url of source.links.split('\n').map(value => value.trim()).filter(Boolean)) {
+      if (!known.has(url)) {
+        featured.links += `${featured.links ? '\n' : ''}${url}`;
+        known.add(url);
+      }
+    }
+  }
+}
+
 </script>
 <script>
 // Endereços completos fornecidos no lote de novembro/dezembro. Não infere data de publicação.
@@ -7238,7 +7606,7 @@ function render() {
       htmlDownload.addEventListener('click', async () => {
         htmlDownload.disabled = true; copyStatus.textContent = 'Tentando baixar o HTML…';
         try {
-          const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+          const response = await fetch(url, { mode: 'cors', credentials: 'omit', redirect: 'follow', cache: 'no-store', referrerPolicy: 'no-referrer' });
           if (!response.ok) throw new Error('HTTP');
           const type = response.headers.get('content-type') || '';
           if (type && !/^(text\/html|application\/xhtml\+xml)(?:\s*;|\s*$)/i.test(type)) throw new Error('Não é HTML');
@@ -7248,8 +7616,8 @@ function render() {
           const anchor = document.createElement('a'); anchor.href = objectUrl;
           anchor.download = `${new URL(url).hostname.replace(/[^a-zA-Z0-9.-]/g, '-') || 'pagina'}.html`;
           document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-          copyStatus.textContent = 'Download do HTML iniciado. Confira a pasta de downloads; arquivos externos podem não estar incluídos.';
-        } catch (_) { copyStatus.textContent = 'O navegador não conseguiu baixar automaticamente (CORS, indisponibilidade ou resposta sem HTML). Abra o link acima e use a opção Salvar página do navegador.'; }
+          copyStatus.textContent = 'Download do HTML iniciado. O código bruto pode executar scripts se aberto; confira a pasta de downloads.';
+        } catch (_) { copyStatus.textContent = 'O navegador não conseguiu ler o HTML sem abrir a página (CORS, indisponibilidade ou resposta sem HTML). Uma página estática não contorna CORS. Use a aba Tools para tentar uma URL que permita CORS ou selecione um arquivo .html/.txt salvo.'; }
         finally { htmlDownload.disabled = false; }
       });
       li.append(link, copy, htmlDownload, favorite); fragment.append(li);
@@ -7389,8 +7757,9 @@ window.addEventListener('blur', () => heldKeys.clear());
 // Evita fragmentos na URL sem quebrar a navegação por teclado.
 document.querySelectorAll('[data-scroll]').forEach(link => link.addEventListener('click', event => {
   event.preventDefault();
-  if (link.dataset.scroll === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
-  else document.getElementById(link.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
+  const behavior = window.SiteMotion?.scrollBehavior() ?? (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  if (link.dataset.scroll === 'top') window.scrollTo({ top: 0, behavior });
+  else document.getElementById(link.dataset.scroll).scrollIntoView({ behavior });
 }));
 // Normaliza os dois endereços do Pages após a renomeação do repositório; previews locais continuam utilizáveis.
 if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && /^\/(?:links|planos)\/?$/i.test(location.pathname) && location.pathname !== '/Planos/') {
@@ -7416,7 +7785,8 @@ function drawLink(kind) {
   rouletteWheel.classList.remove('spinning');
   void rouletteWheel.offsetWidth;
   rouletteWheel.classList.add('spinning');
-  const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400;
+  const reduceMotion = window.SiteMotion?.isReduced() ?? window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const duration = reduceMotion ? 0 : 1400;
   window.setTimeout(() => {
     rouletteWheel.classList.remove('spinning');
     rouletteStatus.textContent = `${group.name} — ${url}`;
@@ -7498,6 +7868,19 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'Escolha seu caminho': ['Choose your path', 'Elige tu camino'], 'Misturar questões ⤨': ['Shuffle questions ⤨', 'Mezclar preguntas ⤨'], 'Recomeçar quiz ↻': ['Restart quiz ↻', 'Reiniciar cuestionario ↻']
   };
   Object.assign(dictionary, {
+    'Configurações': ['Settings', 'Ajustes'],
+    'Ajuste como este site se comporta.': ['Adjust how this site behaves.', 'Ajusta cómo se comporta este sitio.'],
+    'Animações': ['Animations', 'Animaciones'],
+    'Escolha a preferência do sistema, ative ou desative as animações.': ['Choose the system preference, turn animations on, or turn them off.', 'Elige la preferencia del sistema, activa o desactiva las animaciones.'],
+    'Preferência do sistema': ['System preference', 'Preferencia del sistema'],
+    'Ativadas': ['On', 'Activadas'],
+    'Desativadas': ['Off', 'Desactivadas'],
+    'Fechar configurações': ['Close settings', 'Cerrar ajustes'],
+    'Seguindo a preferência do sistema.': ['Following your system preference.', 'Siguiendo la preferencia de tu sistema.'],
+    'Animações ativadas.': ['Animations are on.', 'Las animaciones están activadas.'],
+    'Animações desativadas.': ['Animations are off.', 'Las animaciones están desactivadas.'],
+    'Preferência salva neste navegador.': ['Preference saved in this browser.', 'Preferencia guardada en este navegador.'],
+    'Não foi possível salvar a preferência; ela vale apenas nesta visita.': ['Could not save this preference; it will apply for this visit.', 'No se pudo guardar esta preferencia; se aplicará solo durante esta visita.'],
     'Idioma / Language': ['Language', 'Idioma'],
     'Escolha seu idioma / Choose your language': ['Choose your language', 'Elige tu idioma'],
     'Tradução parcial da interface; quizzes em português.': ['Portuguese quiz examples remain in Portuguese.', 'Los ejemplos del cuestionario de portugués siguen en portugués.'],
@@ -7623,10 +8006,8 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'Não foi possível carregar o código. Feche e abra esta seção para tentar novamente.': ['Could not load the code. Close and reopen this section to try again.', 'No se pudo cargar el código. Cierra y abre esta sección para volver a intentarlo.'],
     'Baixar HTML': ['Download HTML', 'Descargar HTML'],
     'Tentando baixar o HTML…': ['Trying to download HTML…', 'Intentando descargar el HTML…'],
-    'HTML baixado. Arquivos externos podem não estar incluídos.': ['HTML downloaded. External files may not be included.', 'HTML descargado. Es posible que los archivos externos no estén incluidos.'],
-    'Download do HTML iniciado. Confira a pasta de downloads; arquivos externos podem não estar incluídos.': ['HTML download started. Check your downloads folder; external files may not be included.', 'Descarga del HTML iniciada. Revisa la carpeta de descargas; es posible que no se incluyan archivos externos.'],
-    'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.': ['Could not download: the site may block CORS, not provide HTML, or be unavailable.', 'No se pudo descargar: el sitio puede bloquear CORS, no ofrecer HTML o no estar disponible.'],
-    'O navegador não conseguiu baixar automaticamente (CORS, indisponibilidade ou resposta sem HTML). Abra o link acima e use a opção Salvar página do navegador.': ['The browser could not download automatically (CORS, unavailable site, or non-HTML response). Open the link above and use the browser’s Save page option.', 'El navegador no pudo descargar automáticamente (CORS, sitio no disponible o respuesta sin HTML). Abre el enlace de arriba y usa la opción Guardar página del navegador.']
+    'Download do HTML iniciado. O código bruto pode executar scripts se aberto; confira a pasta de downloads.': ['HTML download started. Raw source may run scripts if opened; check your downloads folder.', 'Descarga del HTML iniciada. El código original puede ejecutar scripts al abrirse; revisa la carpeta de descargas.'],
+    'O navegador não conseguiu ler o HTML sem abrir a página (CORS, indisponibilidade ou resposta sem HTML). Uma página estática não contorna CORS. Use a aba Tools para tentar uma URL que permita CORS ou selecione um arquivo .html/.txt salvo.': ['The browser could not read the HTML without opening the page (CORS, unavailable site, or a non-HTML response). A static page cannot bypass CORS. Use the Tools tab to try a CORS-enabled URL or choose a saved .html/.txt file.', 'El navegador no pudo leer el HTML sin abrir la página (CORS, sitio no disponible o respuesta sin HTML). Una página estática no puede eludir CORS. Usa la pestaña Tools para probar una URL que permita CORS o elige un archivo .html/.txt guardado.']
   });
   Object.assign(dictionary, {
     'Ferramentas': ['Tools', 'Herramientas'],
@@ -7643,14 +8024,8 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'Seus links limpos aparecerão aqui.': ['Your cleaned links will appear here.', 'Tus enlaces limpios aparecerán aquí.'],
     'Copiar lista': ['Copy list', 'Copiar lista'],
     'Baixar .txt': ['Download .txt', 'Descargar .txt'],
-    'Cópia estática segura': ['Safe static page snapshot', 'Copia estática segura de una página'],
-    'Crie uma cópia HTML simplificada e sem scripts de uma página que você possui ou tem permissão para arquivar.': ['Make a simplified, script-free snapshot of a page you own or have permission to archive.', 'Crea una copia HTML simplificada y sin scripts de una página propia o que tengas permiso para archivar.'],
     'URL pública da página': ['Public page URL', 'URL pública de la página'],
     'Buscar e pré-visualizar': ['Fetch and preview', 'Obtener y previsualizar'],
-    'Ou escolha um arquivo HTML salvo': ['Or choose a saved HTML file', 'O elige un archivo HTML guardado'],
-    'Isto cria uma cópia estática simplificada, não um espelho completo do site nem um proxy. A busca só funciona se o site permitir CORS no navegador. Formulários, scripts, CSS, quadros, imagens e mídia remota são removidos. Use apenas páginas que você possui ou pode arquivar.': ['This creates a simplified static snapshot, not a full site mirror or proxy. Fetching only works when a site permits browser CORS. Forms, scripts, styles, frames, images, and remote media are removed. Use only pages you own or may archive.', 'Esto crea una copia estática simplificada, no un espejo completo del sitio ni un proxy. La obtención solo funciona si el sitio permite CORS en el navegador. Se eliminan formularios, scripts, CSS, marcos, imágenes y medios remotos. Úsala solo en páginas propias o que tengas permiso para archivar.'],
-    'Pronto. Se um site bloquear CORS, salve o HTML localmente primeiro.': ['Ready. If a site blocks CORS, save its HTML locally first.', 'Listo. Si un sitio bloquea CORS, guarda primero su HTML localmente.'],
-    'Baixar cópia segura': ['Download safe snapshot', 'Descargar copia segura'],
     'Prévia da cópia estática segura': ['Safe static snapshot preview', 'Vista previa de la copia estática segura'],
     'Incorporar página em um iframe': ['Embed page in an iframe', 'Incrustar una página en un iframe'],
     'Gere um HTML para exibir uma URL pública. Ele carrega a página original; não é um proxy nem uma cópia real.': ['Generate a downloadable HTML wrapper for a public URL. It loads the original page; it is not a proxy or a real copy.', 'Genera un HTML para mostrar una URL pública. Carga la página original; no es un proxy ni una copia real.'],
@@ -7662,7 +8037,16 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'HTML do invólucro': ['HTML wrapper', 'HTML del invólucro'],
     'Gere um invólucro para ver o HTML aqui.': ['Generate a wrapper to see its HTML here.', 'Genera un invólucro para ver aquí su HTML.'],
     'Copiar HTML': ['Copy HTML', 'Copiar HTML'],
-    'Baixar invólucro': ['Download wrapper', 'Descargar invólucro']
+    'Baixar invólucro': ['Download wrapper', 'Descargar invólucro'],
+    'Baixar código-fonte da página': ['Download page source', 'Descargar código fuente de la página'],
+    'Busque uma página pública HTML ou de texto diretamente, sem navegar até ela.': ['Fetch a public HTML or text page directly, without navigating to it.', 'Obtén directamente una página HTML o de texto pública, sin navegar hasta ella.'],
+    'URL pública da página (.html ou .txt)': ['Public page URL (.html or .txt)', 'URL pública de la página (.html o .txt)'],
+    'Ou escolha um arquivo salvo .html, .htm ou .txt': ['Or choose a saved .html, .htm, or .txt file', 'O elige un archivo guardado .html, .htm o .txt'],
+    'A busca lê a resposta sem abrir nem navegar até a página. O destino precisa permitir CORS no navegador; redirecionamentos são seguidos, mas cada destino precisa permitir o acesso. Nenhum proxy externo ou cookie é usado. O .html original preserva o código da página e pode executar scripts se aberto. A cópia segura remove scripts, formulários, estilos, quadros, imagens e mídia remota. Use apenas páginas que você possui ou pode arquivar.': ['Fetching reads the response without opening or navigating to the page. The destination must allow browser CORS; redirects are followed, but each destination must allow it. No external proxy or cookies are used. Raw .html preserves page code and may run scripts if opened. The safe snapshot strips scripts, forms, styles, frames, images, and remote media. Use only pages you own or may archive.', 'La obtención lee la respuesta sin abrir ni navegar a la página. El destino debe permitir CORS en el navegador; se siguen las redirecciones, pero cada destino debe permitirlo. No se usan proxies externos ni cookies. El .html original conserva el código de la página y puede ejecutar scripts al abrirse. La copia segura elimina scripts, formularios, estilos, marcos, imágenes y medios remotos. Úsala solo para páginas propias o que tengas permiso para archivar.'],
+    'Pronto. Sites que bloqueiam CORS não podem ser lidos aqui; escolha um arquivo salvo.': ['Ready. Sites that block CORS cannot be read here; choose a saved file instead.', 'Listo. Los sitios que bloquean CORS no se pueden leer aquí; elige un archivo guardado.'],
+    'Baixar cópia segura (.html)': ['Download safe snapshot (.html)', 'Descargar copia segura (.html)'],
+    'Baixar código-fonte (.txt)': ['Download source (.txt)', 'Descargar código fuente (.txt)'],
+    'Baixar código-fonte (.html)': ['Download source (.html)', 'Descargar código fuente (.html)']
   });
   // The static page is authored in English. Keep reverse mappings so the picker can
   // still translate those English source strings back into Portuguese or Spanish.
@@ -7767,6 +8151,94 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
   menu.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
   new MutationObserver(records => { for (const record of records) { if (record.type === 'characterData') update(record.target); else if (record.type === 'attributes') updateAttributes(record.target); else for (const node of record.addedNodes) update(node); } }).observe(document.body, { childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label'], subtree: true });
   apply();
+})();
+
+</script>
+<script>
+// Apply the saved motion choice before styles render, then wire the settings dialog when available.
+(() => {
+  const STORAGE_KEY = 'links-motion-setting-v1';
+  const validSettings = new Set(['system', 'on', 'off']);
+  const root = document.documentElement;
+
+  function systemPrefersReducedMotion() {
+    try { return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches); }
+    catch (_) { return false; }
+  }
+
+  function readSetting() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (validSettings.has(saved)) return saved;
+    } catch (_) { /* Storage may be disabled in private or restricted contexts. */ }
+    return 'system';
+  }
+
+  function isReduced() {
+    if (root.dataset.motion === 'reduced') return true;
+    if (root.dataset.motion === 'full') return false;
+    return systemPrefersReducedMotion();
+  }
+
+  window.SiteMotion = {
+    isReduced,
+    scrollBehavior: () => isReduced() ? 'auto' : 'smooth'
+  };
+
+  function applySetting(setting, message) {
+    const safeSetting = validSettings.has(setting) ? setting : 'system';
+    root.dataset.motion = safeSetting === 'off' ? 'reduced' : safeSetting === 'on' ? 'full' : 'system';
+    const select = document.querySelector('#motion-setting');
+    const status = document.querySelector('#site-settings-status');
+    if (select) select.value = safeSetting;
+    if (status) status.textContent = message || (safeSetting === 'system'
+      ? 'Following your system preference.'
+      : safeSetting === 'on' ? 'Animations are on.' : 'Animations are off.');
+  }
+
+  const initialSetting = readSetting();
+  applySetting(initialSetting);
+
+  function initializeControls() {
+    const toggle = document.querySelector('#site-settings-toggle');
+    const dialog = document.querySelector('#site-settings');
+    const select = document.querySelector('#motion-setting');
+    if (!toggle || !dialog || !select) return;
+    applySetting(initialSetting);
+
+    toggle.addEventListener('click', () => {
+      if (!dialog.open) {
+        dialog.showModal();
+        toggle.setAttribute('aria-expanded', 'true');
+        select.focus();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    });
+
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    select.addEventListener('change', () => {
+      const setting = validSettings.has(select.value) ? select.value : 'system';
+      applySetting(setting);
+      try {
+        localStorage.setItem(STORAGE_KEY, setting);
+        const status = document.querySelector('#site-settings-status');
+        if (status) status.textContent = 'Preference saved in this browser.';
+      } catch (_) {
+        const status = document.querySelector('#site-settings-status');
+        if (status) status.textContent = 'Could not save this preference; it will apply for this visit.';
+      }
+    });
+  }
+
+  if (document.querySelector('#motion-setting')) initializeControls();
+  else document.addEventListener('DOMContentLoaded', initializeControls, { once: true });
 })();
 
 </script>

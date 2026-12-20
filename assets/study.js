@@ -172,8 +172,8 @@ function openStudyTab(name) {
  for (const [key, id] of [['home','study-home'],['practice','study-practice'],['search','study-search-panel'],['tools','study-tools-panel'],['companions','study-companions']]) document.getElementById(id).hidden = key !== name;
 }
 for (const tab of studyTabs) tab.addEventListener('click', () => openStudyTab(tab.dataset.studyTab));
-for (const button of document.querySelectorAll('[data-study-go]')) button.addEventListener('click', () => { openStudyTab(button.dataset.studyGo); window.scrollTo({top: 0, behavior: 'smooth'}); });
-for (const button of document.querySelectorAll('[data-subject-go]')) button.addEventListener('click', () => { subjectSelect.value = button.dataset.subjectGo; saveStudyPreferences(); showQuestions(); openStudyTab('practice'); window.scrollTo({top: 0, behavior: 'smooth'}); });
+for (const button of document.querySelectorAll('[data-study-go]')) button.addEventListener('click', () => { openStudyTab(button.dataset.studyGo); const behavior = window.SiteMotion?.scrollBehavior() ?? (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'); window.scrollTo({top: 0, behavior}); });
+for (const button of document.querySelectorAll('[data-subject-go]')) button.addEventListener('click', () => { subjectSelect.value = button.dataset.subjectGo; saveStudyPreferences(); showQuestions(); openStudyTab('practice'); const behavior = window.SiteMotion?.scrollBehavior() ?? (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'); window.scrollTo({top: 0, behavior}); });
 const searchForm = document.querySelector('#study-search-form');
 const studySearchInput = document.querySelector('#study-search-input');
 const studyResults = document.querySelector('#study-results');
@@ -210,7 +210,7 @@ searchForm.addEventListener('submit', event => {
   const button = document.createElement('button'); button.type = 'button'; button.className = 'study-result';
   const label = document.createElement('small'); label.textContent = 'Companheiro fictício';
   const title = document.createElement('strong'); title.textContent = item.querySelector('h3').textContent; button.append(label, title);
-  button.addEventListener('click', () => { openStudyTab('companions'); item.scrollIntoView({behavior:'smooth',block:'center'}); }); studyResults.append(button);
+  button.addEventListener('click', () => { openStudyTab('companions'); const behavior = window.SiteMotion?.scrollBehavior() ?? (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'); item.scrollIntoView({behavior,block:'center'}); }); studyResults.append(button);
  }
  for (const item of sections) {
   const button = document.createElement('button'); button.type = 'button'; button.className = 'study-result';
@@ -222,7 +222,7 @@ searchForm.addEventListener('submit', event => {
   const button = document.createElement('button'); button.type = 'button'; button.className = 'study-result';
   const label = document.createElement('small'); label.textContent = `${result.label} · ${result.grade}`;
   const title = document.createElement('strong'); title.textContent = result.question; button.append(label,title);
-  button.addEventListener('click', () => { gradeSelect.value = result.grade; subjectSelect.value = result.subject; saveStudyPreferences(); showQuestions(); openStudyTab('practice'); questionContainer.children[result.index].scrollIntoView({behavior:'smooth',block:'center'}); });
+  button.addEventListener('click', () => { gradeSelect.value = result.grade; subjectSelect.value = result.subject; saveStudyPreferences(); showQuestions(); openStudyTab('practice'); const behavior = window.SiteMotion?.scrollBehavior() ?? (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'); questionContainer.children[result.index].scrollIntoView({behavior,block:'center'}); });
   studyResults.append(button);
  }
 });

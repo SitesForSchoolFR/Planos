@@ -78,7 +78,7 @@ test('traduções da página inicial, atributos e textos dinâmicos são revers�
   } finally { w.close(); }
 });
 
-test('HTML original é inglês dos EUA e ainda traduz para português e espanhol', () => {
+test('HTML original é inglês dos EUA e ainda traduz para português e espanhol', async () => {
   const html = fs.readFileSync('index.html', 'utf8');
   const dom = new JSDOM(html, { url:'https://example.com/', runScripts:'outside-only' });
   const w = dom.window, d = w.document;
@@ -89,12 +89,25 @@ test('HTML original é inglês dos EUA e ainda traduz para português e espanhol
     w.eval(fs.readFileSync('assets/language.js', 'utf8'));
     assert.equal(d.documentElement.lang, 'en-US');
     assert.equal(d.querySelector('[data-study-tab="home"]').textContent, 'Home');
+    const actionStatus = d.createElement('p');
+    actionStatus.textContent = 'O navegador não conseguiu ler o HTML sem abrir a página (CORS, indisponibilidade ou resposta sem HTML). Uma página estática não contorna CORS. Use a aba Tools para tentar uma URL que permita CORS ou selecione um arquivo .html/.txt salvo.';
+    d.body.append(actionStatus);
+    await new Promise(resolve => w.setTimeout(resolve, 0));
+    assert.match(actionStatus.textContent, /could not read the HTML without opening the page/);
     d.querySelector('[data-lang="pt-BR"]').click();
+    assert.match(actionStatus.textContent, /Uma página estática não contorna CORS/);
     assert.equal(d.querySelector('#study-title').textContent.replace(/\s+/g, ' ').trim(), 'Seu próximo passo começa aqui.');
     assert.equal(d.querySelector('[data-study-tab="home"]').textContent, 'Início');
+    assert.equal(d.querySelector('#snapshot-title').textContent, 'Baixar código-fonte da página');
+    assert.equal(d.querySelector('#snapshot-source-txt-download').textContent, 'Baixar código-fonte (.txt)');
+    assert.match(d.querySelector('.study-utility-card[aria-labelledby="snapshot-title"] .utility-note').textContent, /sem abrir nem navegar até a página/);
     d.querySelector('[data-lang="es-ES"]').click();
     assert.equal(d.querySelector('#study-title').textContent.replace(/\s+/g, ' ').trim(), 'Tu próximo paso empieza aquí.');
+    assert.equal(d.querySelector('#snapshot-title').textContent, 'Descargar código fuente de la página');
+    assert.equal(d.querySelector('#snapshot-source-html-download').textContent, 'Descargar código fuente (.html)');
+    assert.match(actionStatus.textContent, /Una página estática no puede eludir CORS/);
     d.querySelector('[data-lang="en-US"]').click();
+    assert.match(actionStatus.textContent, /could not read the HTML without opening the page/);
     assert.equal(d.querySelector('#study-title').textContent.replace(/\s+/g, ' ').trim(), 'Your next step starts here.');
   } finally { w.close(); }
 });

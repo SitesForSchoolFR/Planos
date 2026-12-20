@@ -28,6 +28,19 @@
     'Escolha seu caminho': ['Choose your path', 'Elige tu camino'], 'Misturar questões ⤨': ['Shuffle questions ⤨', 'Mezclar preguntas ⤨'], 'Recomeçar quiz ↻': ['Restart quiz ↻', 'Reiniciar cuestionario ↻']
   };
   Object.assign(dictionary, {
+    'Configurações': ['Settings', 'Ajustes'],
+    'Ajuste como este site se comporta.': ['Adjust how this site behaves.', 'Ajusta cómo se comporta este sitio.'],
+    'Animações': ['Animations', 'Animaciones'],
+    'Escolha a preferência do sistema, ative ou desative as animações.': ['Choose the system preference, turn animations on, or turn them off.', 'Elige la preferencia del sistema, activa o desactiva las animaciones.'],
+    'Preferência do sistema': ['System preference', 'Preferencia del sistema'],
+    'Ativadas': ['On', 'Activadas'],
+    'Desativadas': ['Off', 'Desactivadas'],
+    'Fechar configurações': ['Close settings', 'Cerrar ajustes'],
+    'Seguindo a preferência do sistema.': ['Following your system preference.', 'Siguiendo la preferencia de tu sistema.'],
+    'Animações ativadas.': ['Animations are on.', 'Las animaciones están activadas.'],
+    'Animações desativadas.': ['Animations are off.', 'Las animaciones están desactivadas.'],
+    'Preferência salva neste navegador.': ['Preference saved in this browser.', 'Preferencia guardada en este navegador.'],
+    'Não foi possível salvar a preferência; ela vale apenas nesta visita.': ['Could not save this preference; it will apply for this visit.', 'No se pudo guardar esta preferencia; se aplicará solo durante esta visita.'],
     'Idioma / Language': ['Language', 'Idioma'],
     'Escolha seu idioma / Choose your language': ['Choose your language', 'Elige tu idioma'],
     'Tradução parcial da interface; quizzes em português.': ['Portuguese quiz examples remain in Portuguese.', 'Los ejemplos del cuestionario de portugués siguen en portugués.'],
@@ -153,10 +166,8 @@
     'Não foi possível carregar o código. Feche e abra esta seção para tentar novamente.': ['Could not load the code. Close and reopen this section to try again.', 'No se pudo cargar el código. Cierra y abre esta sección para volver a intentarlo.'],
     'Baixar HTML': ['Download HTML', 'Descargar HTML'],
     'Tentando baixar o HTML…': ['Trying to download HTML…', 'Intentando descargar el HTML…'],
-    'HTML baixado. Arquivos externos podem não estar incluídos.': ['HTML downloaded. External files may not be included.', 'HTML descargado. Es posible que los archivos externos no estén incluidos.'],
-    'Download do HTML iniciado. Confira a pasta de downloads; arquivos externos podem não estar incluídos.': ['HTML download started. Check your downloads folder; external files may not be included.', 'Descarga del HTML iniciada. Revisa la carpeta de descargas; es posible que no se incluyan archivos externos.'],
-    'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.': ['Could not download: the site may block CORS, not provide HTML, or be unavailable.', 'No se pudo descargar: el sitio puede bloquear CORS, no ofrecer HTML o no estar disponible.'],
-    'O navegador não conseguiu baixar automaticamente (CORS, indisponibilidade ou resposta sem HTML). Abra o link acima e use a opção Salvar página do navegador.': ['The browser could not download automatically (CORS, unavailable site, or non-HTML response). Open the link above and use the browser’s Save page option.', 'El navegador no pudo descargar automáticamente (CORS, sitio no disponible o respuesta sin HTML). Abre el enlace de arriba y usa la opción Guardar página del navegador.']
+    'Download do HTML iniciado. O código bruto pode executar scripts se aberto; confira a pasta de downloads.': ['HTML download started. Raw source may run scripts if opened; check your downloads folder.', 'Descarga del HTML iniciada. El código original puede ejecutar scripts al abrirse; revisa la carpeta de descargas.'],
+    'O navegador não conseguiu ler o HTML sem abrir a página (CORS, indisponibilidade ou resposta sem HTML). Uma página estática não contorna CORS. Use a aba Tools para tentar uma URL que permita CORS ou selecione um arquivo .html/.txt salvo.': ['The browser could not read the HTML without opening the page (CORS, unavailable site, or a non-HTML response). A static page cannot bypass CORS. Use the Tools tab to try a CORS-enabled URL or choose a saved .html/.txt file.', 'El navegador no pudo leer el HTML sin abrir la página (CORS, sitio no disponible o respuesta sin HTML). Una página estática no puede eludir CORS. Usa la pestaña Tools para probar una URL que permita CORS o elige un archivo .html/.txt guardado.']
   });
   Object.assign(dictionary, {
     'Ferramentas': ['Tools', 'Herramientas'],
@@ -173,14 +184,8 @@
     'Seus links limpos aparecerão aqui.': ['Your cleaned links will appear here.', 'Tus enlaces limpios aparecerán aquí.'],
     'Copiar lista': ['Copy list', 'Copiar lista'],
     'Baixar .txt': ['Download .txt', 'Descargar .txt'],
-    'Cópia estática segura': ['Safe static page snapshot', 'Copia estática segura de una página'],
-    'Crie uma cópia HTML simplificada e sem scripts de uma página que você possui ou tem permissão para arquivar.': ['Make a simplified, script-free snapshot of a page you own or have permission to archive.', 'Crea una copia HTML simplificada y sin scripts de una página propia o que tengas permiso para archivar.'],
     'URL pública da página': ['Public page URL', 'URL pública de la página'],
     'Buscar e pré-visualizar': ['Fetch and preview', 'Obtener y previsualizar'],
-    'Ou escolha um arquivo HTML salvo': ['Or choose a saved HTML file', 'O elige un archivo HTML guardado'],
-    'Isto cria uma cópia estática simplificada, não um espelho completo do site nem um proxy. A busca só funciona se o site permitir CORS no navegador. Formulários, scripts, CSS, quadros, imagens e mídia remota são removidos. Use apenas páginas que você possui ou pode arquivar.': ['This creates a simplified static snapshot, not a full site mirror or proxy. Fetching only works when a site permits browser CORS. Forms, scripts, styles, frames, images, and remote media are removed. Use only pages you own or may archive.', 'Esto crea una copia estática simplificada, no un espejo completo del sitio ni un proxy. La obtención solo funciona si el sitio permite CORS en el navegador. Se eliminan formularios, scripts, CSS, marcos, imágenes y medios remotos. Úsala solo en páginas propias o que tengas permiso para archivar.'],
-    'Pronto. Se um site bloquear CORS, salve o HTML localmente primeiro.': ['Ready. If a site blocks CORS, save its HTML locally first.', 'Listo. Si un sitio bloquea CORS, guarda primero su HTML localmente.'],
-    'Baixar cópia segura': ['Download safe snapshot', 'Descargar copia segura'],
     'Prévia da cópia estática segura': ['Safe static snapshot preview', 'Vista previa de la copia estática segura'],
     'Incorporar página em um iframe': ['Embed page in an iframe', 'Incrustar una página en un iframe'],
     'Gere um HTML para exibir uma URL pública. Ele carrega a página original; não é um proxy nem uma cópia real.': ['Generate a downloadable HTML wrapper for a public URL. It loads the original page; it is not a proxy or a real copy.', 'Genera un HTML para mostrar una URL pública. Carga la página original; no es un proxy ni una copia real.'],
@@ -192,7 +197,16 @@
     'HTML do invólucro': ['HTML wrapper', 'HTML del invólucro'],
     'Gere um invólucro para ver o HTML aqui.': ['Generate a wrapper to see its HTML here.', 'Genera un invólucro para ver aquí su HTML.'],
     'Copiar HTML': ['Copy HTML', 'Copiar HTML'],
-    'Baixar invólucro': ['Download wrapper', 'Descargar invólucro']
+    'Baixar invólucro': ['Download wrapper', 'Descargar invólucro'],
+    'Baixar código-fonte da página': ['Download page source', 'Descargar código fuente de la página'],
+    'Busque uma página pública HTML ou de texto diretamente, sem navegar até ela.': ['Fetch a public HTML or text page directly, without navigating to it.', 'Obtén directamente una página HTML o de texto pública, sin navegar hasta ella.'],
+    'URL pública da página (.html ou .txt)': ['Public page URL (.html or .txt)', 'URL pública de la página (.html o .txt)'],
+    'Ou escolha um arquivo salvo .html, .htm ou .txt': ['Or choose a saved .html, .htm, or .txt file', 'O elige un archivo guardado .html, .htm o .txt'],
+    'A busca lê a resposta sem abrir nem navegar até a página. O destino precisa permitir CORS no navegador; redirecionamentos são seguidos, mas cada destino precisa permitir o acesso. Nenhum proxy externo ou cookie é usado. O .html original preserva o código da página e pode executar scripts se aberto. A cópia segura remove scripts, formulários, estilos, quadros, imagens e mídia remota. Use apenas páginas que você possui ou pode arquivar.': ['Fetching reads the response without opening or navigating to the page. The destination must allow browser CORS; redirects are followed, but each destination must allow it. No external proxy or cookies are used. Raw .html preserves page code and may run scripts if opened. The safe snapshot strips scripts, forms, styles, frames, images, and remote media. Use only pages you own or may archive.', 'La obtención lee la respuesta sin abrir ni navegar a la página. El destino debe permitir CORS en el navegador; se siguen las redirecciones, pero cada destino debe permitirlo. No se usan proxies externos ni cookies. El .html original conserva el código de la página y puede ejecutar scripts al abrirse. La copia segura elimina scripts, formularios, estilos, marcos, imágenes y medios remotos. Úsala solo para páginas propias o que tengas permiso para archivar.'],
+    'Pronto. Sites que bloqueiam CORS não podem ser lidos aqui; escolha um arquivo salvo.': ['Ready. Sites that block CORS cannot be read here; choose a saved file instead.', 'Listo. Los sitios que bloquean CORS no se pueden leer aquí; elige un archivo guardado.'],
+    'Baixar cópia segura (.html)': ['Download safe snapshot (.html)', 'Descargar copia segura (.html)'],
+    'Baixar código-fonte (.txt)': ['Download source (.txt)', 'Descargar código fuente (.txt)'],
+    'Baixar código-fonte (.html)': ['Download source (.html)', 'Descargar código fuente (.html)']
   });
   // The static page is authored in English. Keep reverse mappings so the picker can
   // still translate those English source strings back into Portuguese or Spanish.

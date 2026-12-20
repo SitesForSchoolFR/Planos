@@ -304,7 +304,7 @@ function render() {
       htmlDownload.addEventListener('click', async () => {
         htmlDownload.disabled = true; copyStatus.textContent = 'Tentando baixar o HTML…';
         try {
-          const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+          const response = await fetch(url, { mode: 'cors', credentials: 'omit', redirect: 'follow', cache: 'no-store', referrerPolicy: 'no-referrer' });
           if (!response.ok) throw new Error('HTTP');
           const type = response.headers.get('content-type') || '';
           if (type && !/^(text\/html|application\/xhtml\+xml)(?:\s*;|\s*$)/i.test(type)) throw new Error('Não é HTML');
@@ -314,8 +314,8 @@ function render() {
           const anchor = document.createElement('a'); anchor.href = objectUrl;
           anchor.download = `${new URL(url).hostname.replace(/[^a-zA-Z0-9.-]/g, '-') || 'pagina'}.html`;
           document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-          copyStatus.textContent = 'Download do HTML iniciado. Confira a pasta de downloads; arquivos externos podem não estar incluídos.';
-        } catch (_) { copyStatus.textContent = 'O navegador não conseguiu baixar automaticamente (CORS, indisponibilidade ou resposta sem HTML). Abra o link acima e use a opção Salvar página do navegador.'; }
+          copyStatus.textContent = 'Download do HTML iniciado. O código bruto pode executar scripts se aberto; confira a pasta de downloads.';
+        } catch (_) { copyStatus.textContent = 'O navegador não conseguiu ler o HTML sem abrir a página (CORS, indisponibilidade ou resposta sem HTML). Uma página estática não contorna CORS. Use a aba Tools para tentar uma URL que permita CORS ou selecione um arquivo .html/.txt salvo.'; }
         finally { htmlDownload.disabled = false; }
       });
       li.append(link, copy, htmlDownload, favorite); fragment.append(li);
@@ -455,8 +455,9 @@ window.addEventListener('blur', () => heldKeys.clear());
 // Evita fragmentos na URL sem quebrar a navegação por teclado.
 document.querySelectorAll('[data-scroll]').forEach(link => link.addEventListener('click', event => {
   event.preventDefault();
-  if (link.dataset.scroll === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
-  else document.getElementById(link.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
+  const behavior = window.SiteMotion?.scrollBehavior() ?? (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  if (link.dataset.scroll === 'top') window.scrollTo({ top: 0, behavior });
+  else document.getElementById(link.dataset.scroll).scrollIntoView({ behavior });
 }));
 // Normaliza os dois endereços do Pages após a renomeação do repositório; previews locais continuam utilizáveis.
 if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && /^\/(?:links|planos)\/?$/i.test(location.pathname) && location.pathname !== '/Planos/') {
@@ -482,7 +483,8 @@ function drawLink(kind) {
   rouletteWheel.classList.remove('spinning');
   void rouletteWheel.offsetWidth;
   rouletteWheel.classList.add('spinning');
-  const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400;
+  const reduceMotion = window.SiteMotion?.isReduced() ?? window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const duration = reduceMotion ? 0 : 1400;
   window.setTimeout(() => {
     rouletteWheel.classList.remove('spinning');
     rouletteStatus.textContent = `${group.name} — ${url}`;

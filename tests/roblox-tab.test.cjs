@@ -42,7 +42,7 @@ test('Roblox tab groups NYX, Lucide, Figureblox, and Opium in order without dupl
     w.matchMedia = () => ({ matches: false });
     w.scrollTo = () => {};
     w.HTMLElement.prototype.scrollIntoView = () => {};
-    w.eval(['links', 'unblockers', 'study-extra', 'study', 'themes', 'app', 'site-tools']
+    w.eval(['links', 'unblockers', 'study-extra', 'study', 'themes', 'app', 'motion-settings', 'site-tools']
       .map(name => read(`assets/${name}.js`)).join('\n'));
 
     const select = name => [...d.querySelectorAll('#filters button')].find(button => button.dataset.category === name);
