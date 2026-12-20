@@ -1,6 +1,6 @@
-// Helpful browser-only utilities. The snapshot tool never proxies requests or preserves active page code.
+// Browser-only tools: direct page fetch (subject to CORS), sanitized snapshots, and iframe wrappers. No proxy is used.
 (() => {
-  const MAX_HTML_CHARS = 1_500_000;
+  const MAX_SOURCE_BYTES = 1_500_000;
   const messages = {
     'en-US': {
       cleanEmpty: 'Paste at least one URL to clean.',
@@ -8,14 +8,17 @@
       copyDone: 'Copied {count} URLs.',
       copyFailed: 'Could not copy automatically. Select the output and copy it manually.',
       fetchInvalid: 'Enter a public HTTP(S) URL. Local addresses and special networks are blocked.',
-      fetching: 'Fetching the page directly…',
-      fetchFailed: 'Could not fetch this page. CORS, redirects, or network restrictions may block it; no proxy is used. Try a saved HTML file.',
-      fetchNotHtml: 'The response is not HTML.',
-      tooLarge: 'The HTML is larger than the 1.5 MB limit.',
-      fileNotHtml: 'Choose a saved .html or .htm file.',
+      sourceIdle: 'Ready. Sites that block CORS cannot be read here; choose a saved file instead.',
+      fetching: 'Fetching the source without opening the page…',
+      fetchFailed: 'Could not read this URL. The site may block CORS, a redirect may be restricted, or the page may be unavailable. No proxy is used; choose a saved file instead.',
+      fetchNotText: 'The response is not HTML or plain text.',
+      tooLarge: 'The source is larger than the 1.5 MB limit.',
+      fileNotText: 'Choose a saved .html, .htm, or .txt file.',
       fileReadFailed: 'Could not read that file.',
-      snapshotReady: 'Snapshot ready. Scripts, forms, styles, frames, images, and remote media were removed.',
-      downloaded: 'Safe snapshot downloaded.',
+      sourceReady: 'Source ready. Choose .txt for plain text or .html for the raw source. The preview is sanitized.',
+      snapshotDownloaded: 'Safe snapshot downloaded.',
+      sourceTxtDownloaded: 'Source downloaded as .txt.',
+      sourceHtmlDownloaded: 'Raw source downloaded as .html. It may run active code if opened.',
       downloadFailed: 'Could not create the download in this browser.',
       snapshotNotice: 'Simplified static snapshot. Scripts, forms, styles, frames, images, and remote media were removed.',
       snapshotFooter: 'Created in your browser. Only archive pages you own or have permission to save.',
@@ -33,14 +36,17 @@
       copyDone: '{count} URLs copiadas.',
       copyFailed: 'Não foi possível copiar automaticamente. Selecione o resultado e copie manualmente.',
       fetchInvalid: 'Informe uma URL HTTP(S) pública. Endereços locais e redes especiais são bloqueados.',
-      fetching: 'Buscando a página diretamente…',
-      fetchFailed: 'Não foi possível buscar a página. CORS, redirecionamentos ou restrições de rede podem bloquear a leitura; nenhum proxy é usado. Tente selecionar um arquivo HTML salvo.',
-      fetchNotHtml: 'A resposta não é HTML.',
-      tooLarge: 'O HTML ultrapassa o limite de 1,5 MB.',
-      fileNotHtml: 'Escolha um arquivo salvo .html ou .htm.',
+      sourceIdle: 'Pronto. Sites que bloqueiam CORS não podem ser lidos aqui; escolha um arquivo salvo.',
+      fetching: 'Buscando o código-fonte sem abrir a página…',
+      fetchFailed: 'Não foi possível ler esta URL. O site pode bloquear CORS, um redirecionamento pode ser restrito ou a página pode estar indisponível. Nenhum proxy é usado; escolha um arquivo salvo.',
+      fetchNotText: 'A resposta não é HTML nem texto simples.',
+      tooLarge: 'O código-fonte ultrapassa o limite de 1,5 MB.',
+      fileNotText: 'Escolha um arquivo salvo .html, .htm ou .txt.',
       fileReadFailed: 'Não foi possível ler esse arquivo.',
-      snapshotReady: 'Cópia pronta. Scripts, formulários, estilos, quadros, imagens e mídia remota foram removidos.',
-      downloaded: 'Cópia segura baixada.',
+      sourceReady: 'Código-fonte pronto. Escolha .txt para texto simples ou .html para o código original. A prévia é sanitizada.',
+      snapshotDownloaded: 'Cópia segura baixada.',
+      sourceTxtDownloaded: 'Código-fonte baixado como .txt.',
+      sourceHtmlDownloaded: 'Código-fonte original baixado como .html. Ele pode executar código ativo se for aberto.',
       downloadFailed: 'Não foi possível criar o download neste navegador.',
       snapshotNotice: 'Cópia estática simplificada. Scripts, formulários, estilos, quadros, imagens e mídia remota foram removidos.',
       snapshotFooter: 'Criada no seu navegador. Arquive apenas páginas próprias ou que você tenha permissão para salvar.',
@@ -58,14 +64,17 @@
       copyDone: 'Se copiaron {count} URLs.',
       copyFailed: 'No se pudo copiar automáticamente. Selecciona el resultado y cópialo manualmente.',
       fetchInvalid: 'Introduce una URL HTTP(S) pública. Se bloquean las direcciones locales y las redes especiales.',
-      fetching: 'Obteniendo la página directamente…',
-      fetchFailed: 'No se pudo obtener la página. CORS, redirecciones o restricciones de red pueden bloquearla; no se usa ningún proxy. Prueba con un archivo HTML guardado.',
-      fetchNotHtml: 'La respuesta no es HTML.',
-      tooLarge: 'El HTML supera el límite de 1,5 MB.',
-      fileNotHtml: 'Elige un archivo guardado .html o .htm.',
+      sourceIdle: 'Listo. Los sitios que bloquean CORS no se pueden leer aquí; elige un archivo guardado.',
+      fetching: 'Obteniendo el código fuente sin abrir la página…',
+      fetchFailed: 'No se pudo leer esta URL. El sitio puede bloquear CORS, una redirección puede estar restringida o la página no estar disponible. No se usa ningún proxy; elige un archivo guardado.',
+      fetchNotText: 'La respuesta no es HTML ni texto sin formato.',
+      tooLarge: 'El código fuente supera el límite de 1,5 MB.',
+      fileNotText: 'Elige un archivo guardado .html, .htm o .txt.',
       fileReadFailed: 'No se pudo leer ese archivo.',
-      snapshotReady: 'Copia lista. Se eliminaron scripts, formularios, estilos, marcos, imágenes y medios remotos.',
-      downloaded: 'Copia segura descargada.',
+      sourceReady: 'Código fuente listo. Elige .txt para texto sin formato o .html para el código original. La vista previa está sanitizada.',
+      snapshotDownloaded: 'Copia segura descargada.',
+      sourceTxtDownloaded: 'Código fuente descargado como .txt.',
+      sourceHtmlDownloaded: 'Código fuente original descargado como .html. Puede ejecutar código activo si se abre.',
       downloadFailed: 'No se pudo crear la descarga en este navegador.',
       snapshotNotice: 'Copia estática simplificada. Se eliminaron scripts, formularios, estilos, marcos, imágenes y medios remotos.',
       snapshotFooter: 'Creada en tu navegador. Archiva solo páginas propias o que tengas permiso para guardar.',
@@ -143,6 +152,42 @@
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
   }
+  function sourceByteLength(source) {
+    const text = String(source ?? '');
+    try {
+      const size = new Blob([text]).size;
+      return Number.isFinite(size) ? size : text.length;
+    } catch (_) { return text.length; }
+  }
+  async function readResponseText(response) {
+    const reader = response.body?.getReader?.();
+    if (!reader || typeof TextDecoder !== 'function') {
+      const source = await response.text();
+      if (sourceByteLength(source) > MAX_SOURCE_BYTES) throw new Error('too-large');
+      return source;
+    }
+    const decoder = new TextDecoder();
+    let source = '';
+    let receivedBytes = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = value instanceof Uint8Array ? value : new Uint8Array(value);
+        receivedBytes += chunk.byteLength;
+        if (receivedBytes > MAX_SOURCE_BYTES) throw new Error('too-large');
+        source += decoder.decode(chunk, { stream: true });
+      }
+      source += decoder.decode();
+      if (sourceByteLength(source) > MAX_SOURCE_BYTES) throw new Error('too-large');
+      return source;
+    } catch (error) {
+      try { await reader.cancel(); } catch (_) {}
+      throw error;
+    } finally {
+      try { reader.releaseLock?.(); } catch (_) {}
+    }
+  }
   function createEmbedWrapper(value, frameTitle = '', locale = localeFor()) {
     const address = normalizeHttpUrl(value);
     if (isPrivateHost(address.hostname)) throw new Error('private-or-special-host');
@@ -154,8 +199,9 @@
     const restrictions = escapeHtml(message('embedRestrictions', {}, locale));
     return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — iframe wrapper</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#222;background:#f5f5f5}header{max-width:1100px;margin:auto;padding:18px 20px;color:#444;font-size:13px}header p{margin:4px 0}main{height:calc(100vh - 88px);min-height:320px;padding:0 20px 20px}iframe{display:block;width:min(1100px,100%);height:100%;margin:auto;border:1px solid #bbb;background:#fff}</style></head><body><header><p>${notice}</p><p>${restrictions}</p></header><main><iframe src="${escapeHtml(address.href)}" title="${title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></main></body></html>`;
   }
-  function createSafeSnapshot(source, baseUrl = '', locale = localeFor(), fallbackTitle = '') {
-    const parsed = new DOMParser().parseFromString(String(source || ''), 'text/html');
+  function createSafeSnapshot(source, baseUrl = '', locale = localeFor(), fallbackTitle = '', plainText = false) {
+    const rawSource = String(source ?? '');
+    const parsed = new DOMParser().parseFromString(plainText ? '' : rawSource, 'text/html');
     const parsedTitle = (parsed.querySelector('title')?.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 140);
     let hostTitle = '';
     try { if (baseUrl) hostTitle = normalizeHttpUrl(baseUrl).hostname; } catch (_) {}
@@ -191,7 +237,9 @@
         element.setAttribute('rel', 'noopener noreferrer');
       }
     }
-    const bodyHtml = parsed.body.innerHTML || '<p>No readable page content was found.</p>';
+    const bodyHtml = plainText
+      ? `<pre>${escapeHtml(rawSource)}</pre>`
+      : parsed.body.innerHTML || '<p>No readable page content was found.</p>';
     const lang = locale === 'pt-BR' ? 'pt-BR' : locale === 'es-ES' ? 'es-ES' : 'en-US';
     const notice = escapeHtml(message('snapshotNotice', {}, locale));
     const footer = escapeHtml(message('snapshotFooter', {}, locale));
@@ -214,6 +262,8 @@
   const snapshotStatus = document.querySelector('#snapshot-status');
   const snapshotPreview = document.querySelector('#snapshot-preview');
   const snapshotDownload = document.querySelector('#snapshot-download');
+  const snapshotSourceTxtDownload = document.querySelector('#snapshot-source-txt-download');
+  const snapshotSourceHtmlDownload = document.querySelector('#snapshot-source-html-download');
   const embedUrl = document.querySelector('#embed-url');
   const embedLabel = document.querySelector('#embed-label');
   const embedGenerate = document.querySelector('#embed-generate');
@@ -221,10 +271,14 @@
   const embedStatus = document.querySelector('#embed-status');
   const embedCopy = document.querySelector('#embed-copy');
   const embedDownload = document.querySelector('#embed-download');
-  if (!cleanerInput || !cleanerOutput || !cleanerRun || !cleanerStatus || !snapshotFetch || !snapshotStatus || !snapshotPreview || !snapshotDownload || !embedUrl || !embedGenerate || !embedOutput || !embedStatus || !embedCopy || !embedDownload) return;
+  if (!cleanerInput || !cleanerOutput || !cleanerRun || !cleanerStatus || !snapshotFetch || !snapshotStatus || !snapshotPreview || !snapshotDownload || !snapshotSourceTxtDownload || !snapshotSourceHtmlDownload || !embedUrl || !embedGenerate || !embedOutput || !embedStatus || !embedCopy || !embedDownload) return;
 
   let cleanedUrls = [];
   let currentSnapshot = null;
+  let currentSource = null;
+  let currentSourceTitle = 'page';
+  let sourceRequestId = 0;
+  let activeSourceController = null;
   let currentEmbed = null;
   let currentEmbedName = 'embedded-page';
   cleanerRun.addEventListener('click', () => {
@@ -256,13 +310,57 @@
     } catch (_) { cleanerStatus.textContent = message('downloadFailed'); }
   });
 
-  function showSnapshot(source, baseUrl = '', fallbackTitle = '') {
-    const result = createSafeSnapshot(source, baseUrl, localeFor(), fallbackTitle);
-    currentSnapshot = result;
-    snapshotPreview.srcdoc = result.html;
+  function clearSourceResult() {
+    currentSource = null;
+    currentSnapshot = null;
+    currentSourceTitle = 'page';
+    snapshotPreview.removeAttribute('srcdoc');
+    snapshotPreview.hidden = true;
+    snapshotDownload.disabled = true;
+    snapshotSourceTxtDownload.disabled = true;
+    snapshotSourceHtmlDownload.disabled = true;
+  }
+  function invalidateSourceResult() {
+    sourceRequestId++;
+    if (activeSourceController) {
+      activeSourceController.abort();
+      activeSourceController = null;
+    }
+    snapshotFetch.disabled = false;
+    clearSourceResult();
+    return sourceRequestId;
+  }
+  function showSource(source, baseUrl = '', fallbackTitle = '', plainText = false) {
+    currentSource = String(source ?? '');
+    currentSnapshot = createSafeSnapshot(currentSource, baseUrl, localeFor(), fallbackTitle, plainText);
+    currentSourceTitle = currentSnapshot.title || fallbackTitle || 'page';
+    snapshotPreview.srcdoc = currentSnapshot.html;
     snapshotPreview.hidden = false;
     snapshotDownload.disabled = false;
-    snapshotStatus.textContent = message('snapshotReady');
+    snapshotSourceTxtDownload.disabled = false;
+    snapshotSourceHtmlDownload.disabled = false;
+    snapshotStatus.textContent = message('sourceReady');
+  }
+  function safeFilename(value) {
+    return String(value || 'page').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^\.+|[-.]+$/g, '').slice(0, 70) || 'page';
+  }
+  function saveFile(content, type, filename) {
+    let address = '';
+    try {
+      const blob = new Blob([content], { type });
+      address = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = address;
+      anchor.download = filename;
+      document.body.append(anchor);
+      try { anchor.click(); } finally { anchor.remove(); }
+      setTimeout(() => URL.revokeObjectURL(address), 1000);
+      return true;
+    } catch (_) {
+      if (address) { try { URL.revokeObjectURL(address); } catch (_) {} }
+      return false;
+    }
   }
   async function readLocalFile(file) {
     if (typeof file.text === 'function') return file.text();
@@ -274,6 +372,7 @@
     });
   }
   snapshotFetch.addEventListener('click', async () => {
+    const requestId = invalidateSourceResult();
     let address;
     try {
       address = normalizeHttpUrl(snapshotUrl.value);
@@ -285,51 +384,78 @@
     snapshotFetch.disabled = true;
     snapshotStatus.textContent = message('fetching');
     const controller = new AbortController();
+    activeSourceController = controller;
     const timer = setTimeout(() => controller.abort(), 12000);
     try {
-      const response = await fetch(address.href, { method: 'GET', mode: 'cors', credentials: 'omit', redirect: 'error', cache: 'no-store', signal: controller.signal });
+      const response = await fetch(address.href, {
+        method: 'GET', mode: 'cors', credentials: 'omit', redirect: 'follow', cache: 'no-store',
+        referrerPolicy: 'no-referrer', signal: controller.signal
+      });
       if (!response.ok) throw new Error('fetch-failed');
+      const contentLength = Number(response.headers?.get?.('content-length'));
+      if (Number.isFinite(contentLength) && contentLength > MAX_SOURCE_BYTES) throw new Error('too-large');
       const contentType = response.headers?.get?.('content-type') || '';
-      if (contentType && !/(?:text\/html|application\/xhtml\+xml)/i.test(contentType)) throw new Error('not-html');
-      const source = await response.text();
-      if (source.length > MAX_HTML_CHARS) throw new Error('too-large');
+      const mediaType = contentType.split(';', 1)[0].trim().toLowerCase();
+      const acceptedTypes = new Set(['text/html', 'application/xhtml+xml', 'text/plain']);
+      if (mediaType && !acceptedTypes.has(mediaType)) throw new Error('not-text');
       const finalAddress = response.url ? normalizeHttpUrl(response.url) : address;
-      if (finalAddress.origin !== address.origin) throw new Error('fetch-failed');
-      showSnapshot(source, finalAddress.href, finalAddress.hostname);
+      if (!isPublicHttpUrl(finalAddress.href)) throw new Error('fetch-failed');
+      const source = await readResponseText(response);
+      const plainText = mediaType === 'text/plain' || (!mediaType && finalAddress.pathname.toLowerCase().endsWith('.txt'));
+      if (requestId !== sourceRequestId) return;
+      showSource(source, finalAddress.href, finalAddress.hostname, plainText);
     } catch (error) {
-      if (error.message === 'not-html') snapshotStatus.textContent = message('fetchNotHtml');
+      if (requestId !== sourceRequestId) return;
+      if (error.message === 'not-text') snapshotStatus.textContent = message('fetchNotText');
       else if (error.message === 'too-large') snapshotStatus.textContent = message('tooLarge');
       else snapshotStatus.textContent = message('fetchFailed');
     } finally {
       clearTimeout(timer);
-      snapshotFetch.disabled = false;
+      if (requestId === sourceRequestId) {
+        activeSourceController = null;
+        snapshotFetch.disabled = false;
+      }
     }
   });
   snapshotFile?.addEventListener('change', async () => {
+    const requestId = invalidateSourceResult();
     const file = snapshotFile.files?.[0];
-    if (!file) return;
-    if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') { snapshotStatus.textContent = message('fileNotHtml'); return; }
-    if (file.size > MAX_HTML_CHARS) { snapshotStatus.textContent = message('tooLarge'); return; }
+    if (!file) { snapshotStatus.textContent = message('sourceIdle'); return; }
+    const filename = String(file.name || '').toLowerCase();
+    const isTxtName = /\.txt$/i.test(filename);
+    const isHtmlName = /\.html?$/i.test(filename);
+    const plainText = isTxtName || (!isHtmlName && file.type === 'text/plain');
+    const isHtml = isHtmlName || (!isTxtName && (file.type === 'text/html' || file.type === 'application/xhtml+xml'));
+    if (!plainText && !isHtml) { snapshotStatus.textContent = message('fileNotText'); return; }
+    if (Number(file.size) > MAX_SOURCE_BYTES) { snapshotStatus.textContent = message('tooLarge'); return; }
+    snapshotStatus.textContent = message('fetching');
     try {
       const source = await readLocalFile(file);
-      if (source.length > MAX_HTML_CHARS) throw new Error('too-large');
-      showSnapshot(source, '', file.name.replace(/\.html?$/i, ''));
-    } catch (_) { snapshotStatus.textContent = message('fileReadFailed'); }
+      if (sourceByteLength(source) > MAX_SOURCE_BYTES) throw new Error('too-large');
+      if (requestId !== sourceRequestId) return;
+      showSource(source, '', String(file.name || 'page').replace(/\.(?:html?|txt)$/i, ''), plainText);
+    } catch (error) {
+      if (requestId !== sourceRequestId) return;
+      snapshotStatus.textContent = error.message === 'too-large' ? message('tooLarge') : message('fileReadFailed');
+    }
   });
   snapshotDownload.addEventListener('click', () => {
     if (!currentSnapshot) return;
-    let address;
-    try {
-      const blob = new Blob([currentSnapshot.html], { type: 'text/html;charset=utf-8' });
-      address = URL.createObjectURL(blob);
-      const filename = (currentSnapshot.title || 'page').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'page';
-      const anchor = document.createElement('a'); anchor.href = address; anchor.download = `${filename}-snapshot.html`;
-      document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(address), 1000);
-      snapshotStatus.textContent = message('downloaded');
-    } catch (_) {
-      if (address) URL.revokeObjectURL(address);
-      snapshotStatus.textContent = message('downloadFailed');
-    }
+    const filename = `${safeFilename(currentSnapshot.title)}-snapshot.html`;
+    snapshotStatus.textContent = saveFile(currentSnapshot.html, 'text/html;charset=utf-8', filename)
+      ? message('snapshotDownloaded') : message('downloadFailed');
+  });
+  snapshotSourceTxtDownload.addEventListener('click', () => {
+    if (currentSource === null) return;
+    const filename = `${safeFilename(currentSourceTitle)}-source.txt`;
+    snapshotStatus.textContent = saveFile(currentSource, 'text/plain;charset=utf-8', filename)
+      ? message('sourceTxtDownloaded') : message('downloadFailed');
+  });
+  snapshotSourceHtmlDownload.addEventListener('click', () => {
+    if (currentSource === null) return;
+    const filename = `${safeFilename(currentSourceTitle)}-source.html`;
+    snapshotStatus.textContent = saveFile(currentSource, 'text/html;charset=utf-8', filename)
+      ? message('sourceHtmlDownloaded') : message('downloadFailed');
   });
 
   embedGenerate.addEventListener('click', () => {

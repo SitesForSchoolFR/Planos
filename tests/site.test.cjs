@@ -8,7 +8,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const load = name => fs.readFileSync(path.join(root, name), 'utf8');
-const scripts = ['links', 'unblockers', 'study-extra', 'study', 'themes', 'app', 'site-tools'].map(name => load(`assets/${name}.js`)).join('\n');
+const scripts = ['links', 'unblockers', 'study-extra', 'study', 'themes', 'app', 'motion-settings', 'site-tools'].map(name => load(`assets/${name}.js`)).join('\n');
 function site(initial = {}, setup = '') {
   const errors = [];
   const virtualConsole = new VirtualConsole();
@@ -149,10 +149,188 @@ test('aba Tools limpa URLs e prepara uma cópia estática sem conteúdo ativo', 
     assert.equal(fetchOptions[0].url, 'https://example.com/site');
     assert.equal(fetchOptions[0].options.mode, 'cors');
     assert.equal(fetchOptions[0].options.credentials, 'omit');
-    assert.equal(fetchOptions[0].options.redirect, 'error');
+    assert.equal(fetchOptions[0].options.redirect, 'follow');
+    assert.equal(fetchOptions[0].options.referrerPolicy, 'no-referrer');
     assert.equal(d.querySelector('#snapshot-preview').hidden, false);
     assert.match(d.querySelector('#snapshot-preview').getAttribute('srcdoc'), /Archive me/);
     assert.doesNotMatch(d.querySelector('#snapshot-preview').getAttribute('srcdoc'), /doNotRun/);
+    assert.equal(d.querySelector('#snapshot-download').disabled, false);
+    assert.equal(d.querySelector('#snapshot-source-txt-download').disabled, false);
+    assert.equal(d.querySelector('#snapshot-source-html-download').disabled, false);
+  } finally { dom.window.close(); }
+});
+
+test('ferramenta baixa fontes HTML e TXT sem navegar e sanitiza apenas a prévia', async () => {
+  const { dom, window: w, document: d } = site();
+  try {
+    const sourceHtml = '<!doctype html><html><head><title>Owned page</title></head><body><h1>Page text</h1><script>runOnOpen()</script></body></html>';
+    const startingUrl = w.location.href;
+    const requests = [];
+    w.fetch = async (url, options) => {
+      requests.push({ url, options });
+      return {
+        ok: true,
+        url: 'https://cdn.example.net/redirected/page.html',
+        headers: { get: () => 'text/html; charset=utf-8' },
+        text: async () => sourceHtml
+      };
+    };
+    d.querySelector('#snapshot-url').value = 'https://origin.example/page';
+    d.querySelector('#snapshot-fetch').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(requests.length, 1);
+    assert.equal(w.location.href, startingUrl, 'direct fetch does not navigate away');
+    assert.equal(requests[0].url, 'https://origin.example/page');
+    assert.equal(requests[0].options.method, 'GET');
+    assert.equal(requests[0].options.mode, 'cors');
+    assert.equal(requests[0].options.credentials, 'omit');
+    assert.equal(requests[0].options.redirect, 'follow');
+    assert.equal(requests[0].options.referrerPolicy, 'no-referrer');
+    assert.equal(d.querySelector('#snapshot-preview').hidden, false);
+    assert.match(d.querySelector('#snapshot-preview').srcdoc, /Page text/);
+    assert.doesNotMatch(d.querySelector('#snapshot-preview').srcdoc, /runOnOpen/);
+
+    const downloadedBlobs = [];
+    const downloadedNames = [];
+    w.Blob = class {
+      constructor(parts, options = {}) {
+        this.content = parts.map(part => String(part)).join('');
+        this.size = Buffer.byteLength(this.content, 'utf8');
+        this.type = options.type || '';
+      }
+    };
+    w.URL.createObjectURL = blob => { downloadedBlobs.push(blob); return `blob:download-${downloadedBlobs.length}`; };
+    w.URL.revokeObjectURL = () => {};
+    w.HTMLAnchorElement.prototype.click = function() { downloadedNames.push(this.download); };
+    d.querySelector('#snapshot-source-txt-download').click();
+    d.querySelector('#snapshot-source-html-download').click();
+    d.querySelector('#snapshot-download').click();
+    assert.deepEqual(downloadedNames.slice(0, 3), ['Owned-page-source.txt', 'Owned-page-source.html', 'Owned-page-snapshot.html']);
+    assert.equal(downloadedBlobs[0].content, sourceHtml);
+    assert.equal(downloadedBlobs[0].type, 'text/plain;charset=utf-8');
+    assert.equal(downloadedBlobs[1].content, sourceHtml);
+    assert.equal(downloadedBlobs[1].type, 'text/html;charset=utf-8');
+    assert.match(downloadedBlobs[2].content, /Page text/);
+    assert.doesNotMatch(downloadedBlobs[2].content, /runOnOpen/);
+
+    const sourceText = '<script>show only as text</script>\nplain text';
+    w.fetch = async (url, options) => {
+      requests.push({ url, options });
+      return {
+        ok: true,
+        url: 'https://cdn.example.net/raw/page.txt',
+        headers: { get: () => 'text/plain; charset=utf-8' },
+        text: async () => sourceText
+      };
+    };
+    d.querySelector('#snapshot-url').value = 'https://origin.example/page.txt';
+    d.querySelector('#snapshot-fetch').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(requests.length, 2);
+    assert.equal(d.querySelector('#snapshot-preview').hidden, false);
+    assert.match(d.querySelector('#snapshot-preview').srcdoc, /&lt;script&gt;show only as text/);
+    assert.doesNotMatch(d.querySelector('#snapshot-preview').srcdoc, /<script>show only as text/);
+    d.querySelector('#snapshot-source-txt-download').click();
+    d.querySelector('#snapshot-source-html-download').click();
+    assert.equal(downloadedBlobs[3].content, sourceText);
+    assert.equal(downloadedBlobs[3].type, 'text/plain;charset=utf-8');
+    assert.equal(downloadedBlobs[4].content, sourceText);
+    assert.equal(downloadedBlobs[4].type, 'text/html;charset=utf-8');
+    assert.deepEqual(downloadedNames.slice(3, 5), ['cdn.example.net-source.txt', 'cdn.example.net-source.html']);
+
+    const fileInput = d.querySelector('#snapshot-file');
+    const localText = { name: 'local-note.txt', type: 'text/plain', size: 29, text: async () => '<b>plain file content</b>' };
+    Object.defineProperty(fileInput, 'files', { configurable: true, value: [localText] });
+    fileInput.dispatchEvent(new w.Event('change'));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.match(d.querySelector('#snapshot-preview').srcdoc, /&lt;b&gt;plain file content/);
+    d.querySelector('#snapshot-source-txt-download').click();
+    assert.equal(downloadedBlobs[5].content, '<b>plain file content</b>');
+    assert.equal(downloadedNames[5], 'local-note-source.txt');
+
+    const localHtml = { name: 'local-page.html', type: 'text/plain', size: 70, text: async () => '<title>Local page</title><h1>Saved</h1><script>localCode()</script>' };
+    Object.defineProperty(fileInput, 'files', { configurable: true, value: [localHtml] });
+    fileInput.dispatchEvent(new w.Event('change'));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.match(d.querySelector('#snapshot-preview').srcdoc, /Saved/);
+    assert.doesNotMatch(d.querySelector('#snapshot-preview').srcdoc, /localCode/);
+    d.querySelector('#snapshot-source-html-download').click();
+    assert.equal(downloadedBlobs[6].content, '<title>Local page</title><h1>Saved</h1><script>localCode()</script>');
+    assert.equal(downloadedNames[6], 'Local-page-source.html');
+
+    const unsupportedFile = { name: 'page.pdf', type: 'application/pdf', size: 0, text: async () => 'not supported' };
+    Object.defineProperty(fileInput, 'files', { configurable: true, value: [unsupportedFile] });
+    fileInput.dispatchEvent(new w.Event('change'));
+    assert.match(d.querySelector('#snapshot-status').textContent, /Choose a saved \.html, \.htm, or \.txt file/);
+    assert.equal(d.querySelector('#snapshot-source-txt-download').disabled, true);
+    assert.equal(d.querySelector('#snapshot-source-html-download').disabled, true);
+
+    w.fetch = async () => ({
+      ok: true,
+      url: 'http://127.0.0.1/private',
+      headers: { get: () => 'text/html' },
+      text: async () => '<h1>private redirect</h1>'
+    });
+    d.querySelector('#snapshot-url').value = 'https://origin.example/redirect';
+    d.querySelector('#snapshot-fetch').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(d.querySelector('#snapshot-preview').hidden, true);
+    assert.equal(d.querySelector('#snapshot-source-txt-download').disabled, true);
+    assert.match(d.querySelector('#snapshot-status').textContent, /Could not read this URL/);
+
+    let oversizedBodyRead = false;
+    w.fetch = async () => ({
+      ok: true,
+      url: 'https://origin.example/large.txt',
+      headers: { get: name => name === 'content-type' ? 'text/plain' : name === 'content-length' ? '1500001' : null },
+      text: async () => { oversizedBodyRead = true; return 'ignored'; }
+    });
+    d.querySelector('#snapshot-url').value = 'https://origin.example/large.txt';
+    d.querySelector('#snapshot-fetch').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(oversizedBodyRead, false, 'content-length above the cap skips the body');
+    assert.match(d.querySelector('#snapshot-status').textContent, /larger than the 1.5 MB limit/);
+
+    w.fetch = async () => ({
+      ok: true,
+      url: 'https://origin.example/unicode.txt',
+      headers: { get: name => name === 'content-type' ? 'text/plain' : null },
+      text: async () => 'é'.repeat(750_001)
+    });
+    d.querySelector('#snapshot-url').value = 'https://origin.example/unicode.txt';
+    d.querySelector('#snapshot-fetch').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.match(d.querySelector('#snapshot-status').textContent, /larger than the 1.5 MB limit/);
+    assert.equal(d.querySelector('#snapshot-source-txt-download').disabled, true);
+
+    w.TextDecoder = TextDecoder;
+    let streamCancelled = false;
+    let fallbackTextRead = false;
+    let streamReaderRequested = false;
+    assert.equal(w.eval('typeof TextDecoder'), 'function');
+    const oversizedChunk = new Uint8Array(1_500_001);
+    w.fetch = async () => ({
+      ok: true,
+      url: 'https://origin.example/stream.txt',
+      headers: { get: name => name === 'content-type' ? 'text/plain' : null },
+      body: { getReader: () => {
+        streamReaderRequested = true;
+        return {
+          read: async () => ({ done: false, value: oversizedChunk }),
+          cancel: async () => { streamCancelled = true; },
+          releaseLock: () => {}
+        };
+      } },
+
+      text: async () => { fallbackTextRead = true; return 'should not read'; }
+    });
+    d.querySelector('#snapshot-url').value = 'https://origin.example/stream.txt';
+    d.querySelector('#snapshot-fetch').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(streamReaderRequested, true);
+    assert.equal(streamCancelled, true, `stream cancel state; fallback read=${fallbackTextRead}; status=${d.querySelector('#snapshot-status').textContent}`);
+    assert.equal(fallbackTextRead, false);
+    assert.match(d.querySelector('#snapshot-status').textContent, /larger than the 1.5 MB limit/);
   } finally { dom.window.close(); }
 });
 

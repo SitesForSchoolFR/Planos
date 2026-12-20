@@ -30,11 +30,15 @@ A estação oferece quizzes de matemática, português e ciências, seleção de
 
 Na aba Pesquisar, enviar exatamente `Obrigado, Ryan` abre a coleção. **Esse atalho não é uma senha de segurança**: o código da página é público e executa no navegador. `Shift + A + Y` alterna os modos; `Shift + A + P` abre a coleção. O tema minimalista preto é fixo em ambos os modos.
 
-Em dispositivos com mouse, um cursor personalizado substitui temporariamente o ponteiro nativo, com um anel que o segue e reage ao clique. O ponteiro nativo volta quando o mouse sai da página ou se o JavaScript estiver desativado. A preferência de movimento reduzido é respeitada.
+Em dispositivos com mouse, um cursor personalizado substitui temporariamente o ponteiro nativo, com um anel que o segue e reage ao clique. O ponteiro nativo volta quando o mouse sai da página ou se o JavaScript estiver desativado. Em **Configurações → Animações**, escolha seguir o sistema, ativar ou desativar movimentos; a escolha fica salva neste navegador quando o armazenamento está disponível. Sem escolha salva, o site respeita a preferência de movimento do sistema.
 
 ### Study Hobby
 
 A página inicial do modo de estudos oferece acesso rápido aos quizzes, pesquisa, uma turma fictícia, cronômetro de foco e bloquinho de notas. O cronômetro não é salvo ao fechar a página. As notas, preferências e o progresso de questões diferentes acertadas são guardados localmente no navegador quando permitido. O progresso pode ser limpo no cartão correspondente; limpar os dados do navegador também o apaga. Os quizzes permitem misturar e reiniciar questões e consultar explicações. São 150 questões distintas: matemática por ano e português e ciências por etapa escolar.
+
+## Ferramentas da estação
+
+A aba **Tools** inclui um limpador de URLs, um leitor de código-fonte e um gerador de invólucro iframe. O leitor busca a resposta diretamente, sem abrir ou navegar até a página, e permite baixar o código bruto como `.txt` ou `.html`; o botão de cópia segura gera uma versão simplificada sem conteúdo ativo. O navegador ainda exige que o site de destino permita CORS. Sites que bloqueiam CORS não podem ser lidos por uma página estática sem um backend/proxy; nesses casos, salve o arquivo primeiro e selecione `.html`, `.htm` ou `.txt`. O `.html` bruto pode executar scripts se aberto; use a cópia segura quando não precisar do código original.
 
 ## Testes de desenvolvimento
 

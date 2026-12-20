@@ -34,11 +34,11 @@ test('botão HTML baixa conteúdo permitido e informa bloqueio CORS', async()=>{
   const d=w.document,details=d.querySelector('details');details.open=true;details.dispatchEvent(new w.Event('toggle'));
   assert.equal(d.querySelector('.download-html').textContent,'Baixar HTML');
   d.querySelector('.download-html').click();await new Promise(r=>setImmediate(r));
-  assert.equal(opts.credentials,'omit');assert.equal(name,'example.com.html');assert.match(d.querySelector('.copy-status').textContent,/Download do HTML iniciado/);
+  assert.equal(opts.mode,'cors');assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'follow');assert.equal(opts.referrerPolicy,'no-referrer');assert.equal(name,'example.com.html');assert.match(d.querySelector('.copy-status').textContent,/Download do HTML iniciado/);
   const contents=await new Promise((resolve,reject)=>{const r=new w.FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsText(blob)});
   assert.equal(contents,'<html>teste</html>');
   w.fetch=async()=>{throw new TypeError('blocked')};d.querySelector('.download-html').click();await new Promise(r=>setImmediate(r));
-  assert.match(d.querySelector('.copy-status').textContent,/CORS/);assert.match(d.querySelector('.copy-status').textContent,/Salvar página/);dom.window.close();
+  assert.match(d.querySelector('.copy-status').textContent,/CORS/);assert.match(d.querySelector('.copy-status').textContent,/aba Tools/);assert.doesNotMatch(d.querySelector('.copy-status').textContent,/Salvar página/);dom.window.close();
 });
 
 test('área do site original mostra e copia o HTML integral', async()=>{
